@@ -1,0 +1,208 @@
+{
+  "geometry": {
+    "N_t": 32,
+    "r": 4,
+    "N_full_scalars": 256,
+    "n_bits_resync": 6,
+    "resync_bits": 1536,
+    "FSF_8b_bits": 2048
+  },
+  "pooled": {
+    "tau_max_99": 0.006393893720618867,
+    "r_max": 0.4376798633841693,
+    "fulltan_99": 0.011796542925901878,
+    "ratio_tau_over_r": 0.014608608381434006,
+    "ratio_tau_over_fulltan": 0.5420141952418688
+  },
+  "per_velocity": {
+    "10.0": {
+      "residual_scale_99": 0.0008863597162825778,
+      "v_scale_max": 0.4376798633841693,
+      "fulltan_99": 0.004825174913283312,
+      "resync_rate_mean": 0.0,
+      "entropy": [
+        {
+          "b": 1,
+          "Hr": 0.8000506787199285,
+          "Hi": 0.8001207539475212,
+          "H_sym": 1.6001714326674499,
+          "entropy_bits": 204.82194338143358,
+          "fixed_nominal_bits": 256.0,
+          "savings_vs_fixed_pct": 19.99142836662752,
+          "resync_rate": 0.0,
+          "payload_median": 256.0,
+          "payload_p95": 256.0,
+          "payload_max": 256.0
+        },
+        {
+          "b": 2,
+          "Hr": 1.2248335492079074,
+          "Hi": 1.2241513029786097,
+          "H_sym": 2.448984852186517,
+          "entropy_bits": 313.4700610798742,
+          "fixed_nominal_bits": 512.0,
+          "savings_vs_fixed_pct": 38.77537869533707,
+          "resync_rate": 0.0,
+          "payload_median": 512.0,
+          "payload_p95": 512.0,
+          "payload_max": 512.0
+        },
+        {
+          "b": 3,
+          "Hr": 2.105413176774234,
+          "Hi": 2.1056847342623906,
+          "H_sym": 4.2110979110366245,
+          "entropy_bits": 539.0205326126879,
+          "fixed_nominal_bits": 768.0,
+          "savings_vs_fixed_pct": 29.815034816056265,
+          "resync_rate": 0.0,
+          "payload_median": 768.0,
+          "payload_p95": 768.0,
+          "payload_max": 768.0
+        },
+        {
+          "b": 4,
+          "Hr": 3.055013928490264,
+          "Hi": 3.054700286991369,
+          "H_sym": 6.109714215481633,
+          "entropy_bits": 782.043419581649,
+          "fixed_nominal_bits": 1024.0,
+          "savings_vs_fixed_pct": 23.62857230647959,
+          "resync_rate": 0.0,
+          "payload_median": 1024.0,
+          "payload_p95": 1024.0,
+          "payload_max": 1024.0
+        }
+      ],
+      "payload_median": 256.0,
+      "payload_p95": 256.0,
+      "payload_max": 256.0
+    },
+    "20.0": {
+      "residual_scale_99": 0.0036819093157043703,
+      "v_scale_max": 0.41272015381365273,
+      "fulltan_99": 0.009602011662500534,
+      "resync_rate_mean": 0.0,
+      "entropy": [
+        {
+          "b": 1,
+          "Hr": 0.8175658295323107,
+          "Hi": 0.8188753110281086,
+          "H_sym": 1.6364411405604193,
+          "entropy_bits": 209.46446599173368,
+          "fixed_nominal_bits": 256.0,
+          "savings_vs_fixed_pct": 18.17794297197904,
+          "resync_rate": 0.0,
+          "payload_median": 256.0,
+          "payload_p95": 256.0,
+          "payload_max": 256.0
+        },
+        {
+          "b": 2,
+          "Hr": 1.3967403617361265,
+          "Hi": 1.3970797217660365,
+          "H_sym": 2.7938200835021627,
+          "entropy_bits": 357.6089706882768,
+          "fixed_nominal_bits": 512.0,
+          "savings_vs_fixed_pct": 30.154497912445926,
+          "resync_rate": 0.0,
+          "payload_median": 512.0,
+          "payload_p95": 512.0,
+          "payload_max": 512.0
+        },
+        {
+          "b": 3,
+          "Hr": 2.211229169134323,
+          "Hi": 2.2105582602362737,
+          "H_sym": 4.421787429370596,
+          "entropy_bits": 565.9887909594363,
+          "fixed_nominal_bits": 768.0,
+          "savings_vs_fixed_pct": 26.30354284382339,
+          "resync_rate": 0.0,
+          "payload_median": 768.0,
+          "payload_p95": 768.0,
+          "payload_max": 768.0
+        },
+        {
+          "b": 4,
+          "Hr": 3.1552529723569367,
+          "Hi": 3.154011557532803,
+          "H_sym": 6.30926452988974,
+          "entropy_bits": 807.5858598258867,
+          "fixed_nominal_bits": 1024.0,
+          "savings_vs_fixed_pct": 21.134193376378256,
+          "resync_rate": 0.0,
+          "payload_median": 1024.0,
+          "payload_p95": 1024.0,
+          "payload_max": 1024.0
+        }
+      ],
+      "payload_median": 256.0,
+      "payload_p95": 256.0,
+      "payload_max": 256.0
+    },
+    "30.0": {
+      "residual_scale_99": 0.008174832897078817,
+      "v_scale_max": 0.42577242809795457,
+      "fulltan_99": 0.014464233431507196,
+      "resync_rate_mean": 0.0014300306435137897,
+      "entropy": [
+        {
+          "b": 1,
+          "Hr": 0.8210435059153717,
+          "Hi": 0.8226435892557374,
+          "H_sym": 1.6436870951711093,
+          "entropy_bits": 212.2224025612871,
+          "fixed_nominal_bits": 256.0,
+          "savings_vs_fixed_pct": 17.100623999497216,
+          "resync_rate": 0.0014300306435137897,
+          "payload_median": 256.0,
+          "payload_p95": 256.0,
+          "payload_max": 512.0
+        },
+        {
+          "b": 2,
+          "Hr": 1.5317856707442108,
+          "Hi": 1.5313651387394829,
+          "H_sym": 3.0631508094836937,
+          "entropy_bits": 393.69941523469316,
+          "fixed_nominal_bits": 512.0,
+          "savings_vs_fixed_pct": 23.105582961973987,
+          "resync_rate": 0.0014300306435137897,
+          "payload_median": 512.0,
+          "payload_p95": 512.0,
+          "payload_max": 716.8
+        },
+        {
+          "b": 3,
+          "Hr": 2.2509839686364352,
+          "Hi": 2.2509015379834465,
+          "H_sym": 4.501885506619882,
+          "entropy_bits": 577.5731546836032,
+          "fixed_nominal_bits": 768.0,
+          "savings_vs_fixed_pct": 24.7951621505725,
+          "resync_rate": 0.0014300306435137897,
+          "payload_median": 768.0,
+          "payload_p95": 768.0,
+          "payload_max": 921.6
+        },
+        {
+          "b": 4,
+          "Hr": 3.2163561907018177,
+          "Hi": 3.216065931590353,
+          "H_sym": 6.432422122292171,
+          "entropy_bits": 824.3444932075432,
+          "fixed_nominal_bits": 1024.0,
+          "savings_vs_fixed_pct": 19.497608085200863,
+          "resync_rate": 0.0014300306435137897,
+          "payload_median": 1024.0,
+          "payload_p95": 1024.0,
+          "payload_max": 1126.4
+        }
+      ],
+      "payload_median": 256.0,
+      "payload_p95": 256.0,
+      "payload_max": 1536.0
+    }
+  }
+}

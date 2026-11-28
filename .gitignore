@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.npz
+*.aux
+*.log
+*.out
+*.spl
+*.gz
+.pytest_cache/
+_tmp*

@@ -1,0 +1,1388 @@
+\documentclass[3p,twocolumn]{elsarticle}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{bm}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\journal{Physical Communication}
+
+\newcommand{\Gm}{\mathcal{G}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\dch}{d_{\mathrm{ch}}}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Predictive Residual Feedback on the Grassmann Manifold for Low-Rate
+FDD Massive MIMO CSI under Moderate User Mobility}
+
+\author[aff1]{Qinmin~Wang}
+\ead{wangqinmin@gdust.edu.cn}
+\author[aff2]{Zixin~Wang}
+\ead{396514839@qq.com}
+\author[aff1]{Peipei~Li}
+\ead{lipeipei@gdust.edu.cn}
+\author[aff1]{Fenggui~Pei}
+\ead{fengguipei@gmail.com}
+\author[aff3]{Zhenzhen~Hu\corref{cor1}}
+\ead{hzzuestc@163.com}
+
+\cortext[cor1]{Corresponding author.}
+
+\address[aff1]{School of Computer Science and Artificial Intelligence,
+Guangdong University of Science and Technology, Dongguan, China}
+\address[aff2]{School of Electronic and Communication Engineering,
+Tianjin Normal University, Tianjin, China}
+\address[aff3]{Chengdu University of Information Technology, Chengdu, China}
+
+\begin{abstract}
+Channel state information (CSI) feedback imposes substantial overhead in
+frequency-division-duplex (FDD) massive MIMO. We introduce a predictive residual
+feedback architecture on the Grassmann manifold $\Gm(N_t,r)$ of
+$r$-dimensional subspaces. The user equipment (UE) and base station (BS) use
+an identical one-step predictor with shared history; the UE returns the
+Riemannian residual $\bm{\tau}=\Log_{\hat{\mathbf{V}}}(\mathbf{V})$ between
+the predicted and current subspaces. Although small, it is diffuse; we
+quantize the entire tangent matrix with a per-rate
+Lloyd--Max codebook and report its entropy-coded rate. In a 3GPP-like
+clustered channel with $N_t{=}32$ and $r{=}4$, the 1-bit
+variant reaches NMSE $6.6{\times}10^{-6}$--$2.3{\times}10^{-4}$ at 10--30~km/h,
+remains accurate through 40~km/h (50~km/h is a boundary case), and uses
+$203$--$219$ bits/slot. Compared with
+a $1536$-bit full-subspace baseline, it achieves $3.6$--$124\times$ lower NMSE
+(upper bound at 10~km/h) while reducing the feedback overhead by $7.2\times$.
+The
+frontier wins $90/90$ comparisons at 10--30~km/h across five realizations and
+six full-subspace operating points. The 1-bit point nevertheless loses to the
+$2048$-bit baseline at
+20--30~km/h; the 3-bit variant restores dominance. A predictor audit finds
+persistence outperforms a transformer, so the bit savings do not rely on a
+learned predictor. Downlink rate has only second-order sensitivity
+to subspace error, making overhead the relevant cost: at matched accuracy,
+the method forfeits $0.61\%$ ($5.8\%$) of perfect-CSI goodput at the
+20~MHz-class (tight-payload) point, compared with $2.0\%$ ($20.5\%$) for
+full-subspace feedback. We assume exact UE subspaces and zero-delay feedback; the effect of
+latency is not evaluated. At higher mobility, re-synchronization rather than
+the manifold map sets the limit.
+\end{abstract}
+
+\begin{keyword}
+Massive MIMO \sep CSI feedback \sep Grassmann manifold \sep Riemannian
+geometry \sep predictive feedback \sep Lloyd--Max quantization \sep entropy
+coding
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+In frequency-division-duplex (FDD) massive MIMO
+systems~\cite{marzetta2010,saad2020vision}, the transmitter constructs the
+downlink precoder from channel state information (CSI) reported by the
+receiver. The payload of a per-slot quantized precoder grows linearly with
+array size and can dominate the uplink overhead for large
+arrays~\cite{love2008overview,jindal2006mimo,gao2015spatial,rao2014distributed}.
+This cost is incurred every time the precoder is refreshed, so temporal
+resolution and feedback load become directly coupled. Mobile and vehicular
+links tighten the requirement further because their channels must be
+updated frequently to retain beamforming gain. Shared quantization codebooks
+reduce the payload, although the rate continues to scale with the dimension
+of the reported subspace~\cite{love2003grassmannian}.
+
+Temporal correlation provides a complementary reduction
+mechanism~\cite{duelhallen2007,baddour2005,choi2014training}. Both terminals
+can predict the next subspace from its history, leaving only the prediction
+error for the receiver to report~\cite{kim2011frequent,inoue2011grassmannian}.
+An accurate predictor keeps this error small in magnitude, and the error can
+then be quantized over a much narrower interval than the subspace itself. The
+complication is that
+$r$-dimensional subspaces lie on the Grassmann manifold $\Gm(N_t,r)$
+rather than in a Euclidean vector space. Prediction and correction must use the same
+manifold geometry and base point; otherwise, successive feedback errors
+accumulate.
+
+We develop and evaluate a complete predictive feedback link on
+$\Gm(N_t,r)$. The UE and BS maintain a shared subspace history and apply the
+same one-step predictor. The UE reports the Riemannian residual
+$\bm{\tau}=\Log_{\hat{\mathbf{V}}}(\mathbf{V})$ from the predicted subspace
+$\hat{\mathbf{V}}$ to the current subspace $\mathbf{V}$, and the BS applies
+its quantized version through the exponential map at the common prediction,
+so both terminals interpret the residual in the same tangent space. A drift detector invokes full
+re-synchronization when the residual exceeds a threshold. The main empirical
+results are:
+\begin{itemize}
+\item \textbf{Rate--distortion performance.} At UE speeds of 10--30~km/h (40~km/h verified closed-loop, 50~km/h a boundary case),
+the 1-bit-per-entry Lloyd--Max variant reaches a subspace NMSE of
+$6.6{\times}10^{-6}$--$2.3{\times}10^{-4}$ with $203$--$219$
+entropy-coded bits per slot. Compared with full-subspace feedback at
+$1536$~bits/slot (NMSE $8.2{\times}10^{-4}$), it gives a $7.2\times$
+reduction in feedback and $3.6$--$124\times$ lower NMSE. Across 5 seeds $\times$ 3 speeds
+$\times$ 6 baseline operating points, the proposed frontier wins $90/90$
+comparisons under both the loose and strict (Pareto-dominance) criteria. The
+more demanding $2048$-bit full-subspace point (NMSE
+$5.0{\times}10^{-5}$) is more accurate than the 1-bit variant at
+20--30~km/h. The 3-bit variant recovers dominance at about
+$578$~bits/slot.
+\item \textbf{Predictor audit.} Among persistence, AR(4), constant-velocity
+extrapolation, and a PatchTST transformer~\cite{nie2023patchtst}, persistence
+is the most accurate at all speeds and PatchTST the least accurate. The
+residual-feedback structure accounts for the bit savings without
+requiring a learned predictor. This separation matters operationally: the
+default configuration has no neural-network inference at either terminal.
+\item \textbf{Mobility trend.} Zero-feedback baselines degrade with speed
+(Hold: NMSE $1.5{\times}10^{-4}\!\to\!1.3{\times}10^{-3}$ from 10 to
+30~km/h). At 30~km/h, the proposed 1-bit scheme also outperforms a manifold
+Kalman filter that uses no feedback. This result identifies the mobility
+range in which prediction alone no longer maintains the required subspace
+accuracy.
+\item \textbf{Deployment controls.} A causal, statistics-driven threshold
+and a rank-limited report replace the fixed guard threshold and
+re-synchronization payload. The adaptive rule keeps the guard firing rate at
+$1.3$--$2.0\%$ at all speeds, whereas the fixed threshold gives
+$0.00$--$5.85\%$ and never fires below $30$~km/h. The rank-limited report
+reduces the high-mobility re-synchronization payload by $3.5\times$ at equal
+accuracy (Sec.~\ref{sec:guardadapt}).
+\end{itemize}
+The evaluation assumes error-free UE subspace estimates and reports the
+zero-delay upper bound for an idealized FDD slot; the effects of non-zero
+feedback latency are outside the present study. At higher mobility, the
+drift-driven re-synchronization guard sets the operating limit; the manifold
+map itself closes to machine precision (Sec.~\ref{sec:limits}).
+
+Section~\ref{sec:related} reviews related work, and
+Section~\ref{sec:system} defines the channel model and metrics.
+Section~\ref{sec:method} presents the feedback architecture.
+Sections~\ref{sec:results} and~\ref{sec:limits} give the simulation results
+and limitations, followed by the conclusion in
+Section~\ref{sec:conclusion}.
+
+\section{Related Work}\label{sec:related}
+\subsection{Limited-feedback CSI}
+Finite-rate feedback has been studied extensively since
+Jindal~\cite{jindal2006mimo} quantified the rate required to sustain full
+multiplexing gain. Love \emph{et al.}~\cite{love2008overview} subsequently
+surveyed codebook-based limited feedback. Grassmannian packings yield
+well-separated beam-steering codewords~\cite{love2003grassmannian}; their
+high-rate quantization distortion has been characterized on the
+manifold~\cite{mondall2007quantization}, while random vector quantization
+provides a lower-complexity alternative with known average
+performance~\cite{auyeung2007rvq}. For FDD massive MIMO, compressive channel
+estimators further reduce acquisition and feedback load by exploiting
+common spatial sparsity~\cite{rao2014distributed,gao2015spatial}. These
+methods report a full subspace in each slot, whereas our method reports the
+deviation of the subspace from its prediction. The spatial dimension is
+unchanged; the rate reduction comes from the smaller range of the predicted
+residual rather than from any sparsity assumption.
+
+\subsection{Grassmann geometry in wireless signal processing}
+The Grassmann manifold underlies beamforming quantization, subspace tracking,
+and differential modulation. Edelman, Arias, and Smith~\cite{edelman1998}
+derived the geodesic formulas used here; Absil \emph{et
+al.}~\cite{absil2008optimization} systematized matrix-manifold computation,
+and Boumal~\cite{boumal2023manifolds} provides a modern treatment. Classical
+trackers such as PAST~\cite{yang1995past} update subspaces recursively in
+Euclidean space. GROUSE instead operates directly on the Grassmann manifold
+from incomplete observations~\cite{balzano2010grouse}. Our predictor and
+correction are both intrinsic to $\Gm(N_t,r)$, and their horizontal tangent
+representations remove the irrelevant right-unitary gauge before residual
+quantization.
+
+\subsection{Learning-based CSI prediction}
+Learned CSI processing includes compressive autoencoder
+feedback~\cite{wen2018csi,guo2020crnet,liu2019dualnet}, recurrent
+extrapolation of time-varying channels~\cite{wang2019timedomain}, and recent
+sequence models such as the PatchTST transformer~\cite{nie2023patchtst}.
+Section~\ref{sec:audit} tests whether this additional model complexity helps
+on short, low-dimensional geodesic sequences. Each predictor is evaluated as
+a plug-in module while the residual coder is held fixed, allowing its effect
+on feedback load to be measured separately.
+
+\subsection{Differential and standards-oriented CSI feedback}
+Differential feedback encodes a change from a reference shared by both
+terminals. Unitary (Grassmannian) precoding quantizes the precoder and is
+invariant to the global gauge
+ambiguity~\cite{love2005unitary,love2005multiplexing}. Encoding changes from
+a previous precoder has roots in differential unitary space-time
+modulation~\cite{hochwald2000differential} and appears in standards-based
+differential reporting~\cite{ts38214}. Grassmannian predictive coding uses a
+fixed codebook to quantize tangent updates between successive precoders under
+temporally correlated fading~\cite{inoue2011grassmannian}; the optimal
+feedback frequency for correlated beamforming has also been analyzed
+in~\cite{kim2011frequent}. Here the reference is the output of a bilateral
+predictor computed locally at both terminals, so the reference itself is
+never transmitted, and the reported variable is the Riemannian prediction
+residual. Quantization is calibrated to the residual's smaller dynamic range and
+combined with entropy coding. The resulting link is a continuous,
+geometry-aware analogue of the beam-group and differential PMI reports used
+by 3GPP NR~\cite{ts38214}. Learned compressors such as CsiNet can further
+compress full CSI~\cite{wen2018csi}, but require a jointly trained,
+fixed-rate encoder--decoder. The present link separates
+predictor quality from the residual feedback mechanism and supports variable
+rates.
+
+\section{System Model and Metrics}\label{sec:system}
+\subsection{Channel model}
+We consider a single-cell link with $N_t{=}32$ BS antennas, $N_r{=}4$ UE
+antennas and carrier frequency $3.5$~GHz. The channel follows a clustered
+geometric stochastic model in the spirit of 3GPP
+TR~38.901~\cite{tr38901} with $L{=}8$ ray clusters per cluster center; each
+ray carries a Doppler phase determined by the UE speed $v$, and the slot
+duration is $T_s{=}1$~ms. The channel at slot $t$ is
+\begin{equation}
+\mathbf{H}[t]=\sum_{\ell=1}^{L}\alpha_{\ell}\,
+\mathbf{a}_r(\theta_{\ell})\,\mathbf{a}_t^{\mathsf{H}}(\phi_{\ell})\,
+e^{\jmath 2\pi \nu_{\ell} t T_s},
+\end{equation}
+with complex Gaussian gains $\alpha_{\ell}$ (Rayleigh amplitudes) drawn once
+per link and held fixed over the slot sequence, so that the temporal
+variation arises from the per-ray Doppler phases, and array response vectors
+$\mathbf{a}_r,\mathbf{a}_t$. The receive-side dominant subspace is
+\begin{equation}
+\mathbf{H}[t]=\mathbf{U}[t]\,\bm{\Sigma}[t]\,\mathbf{V}^{\mathsf{H}}[t],
+\qquad
+\mathbf{V}[t]\in\mathbb{C}^{N_t\times r},
+\end{equation}
+where $\mathbf{V}[t]$ collects the top-$r$ right singular vectors
+($r{=}4$) and is the CSI object to be fed back.
+
+\subsection{Metrics}
+For estimates $\hat{\mathbf{V}}$ of $\mathbf{V}$ we use:
+(i) the \emph{chordal distance} between the two $r$-dimensional
+subspaces. Let the principal angles be
+$\theta_i=\arccos\sigma_i(\mathbf{V}^{\mathsf{H}}\hat{\mathbf{V}})\in
+[0,\pi/2]$, where $\sigma_i$ are the singular values of
+$\mathbf{V}^{\mathsf{H}}\hat{\mathbf{V}}$. The chordal distance is the
+right-unitary-gauge-invariant projector metric
+$\dch(\mathbf{V},\hat{\mathbf{V}})
+=\tfrac{1}{\sqrt2}\|\mathbf{V}\mathbf{V}^{\mathsf{H}}
+-\hat{\mathbf{V}}\hat{\mathbf{V}}^{\mathsf{H}}\|_F
+=\big(\sum_{i=1}^{r}\sin^2\theta_i\big)^{1/2}$
+~\cite{edelman1998}, evaluated directly from the two
+projectors without any numerical search;
+(ii) the \emph{normalized mean squared subspace error} (NMSE),
+$\|\hat{\mathbf{V}}\hat{\mathbf{V}}^{\mathsf{H}}-\mathbf{V}\mathbf{V}^{\mathsf{H}}\|_F^2/(2r)
+=\dch^2(\mathbf{V},\hat{\mathbf{V}})/r$,
+averaged over the test set, equal to the fraction of projector energy
+carried by the subspace error; and (iii) the \emph{achievable spectral
+efficiency} (SE) obtained by using the fed-back subspace as the precoder with an
+optimal receiver,
+\begin{equation}
+R=\log_2\det\!\Big(\mathbf{I}_{N_r}+\tfrac{\rho}{r}\,
+\mathbf{H}\mathbf{V}\mathbf{V}^{\mathsf{H}}\mathbf{H}^{\mathsf{H}}\Big),
+\end{equation}
+at $\rho{=}10$~dB. Feedback cost is counted in bits per slot,
+re-synchronization slots included. To make this cost commensurate with the
+data it buys, we also report the \emph{effective goodput}, charging the
+feedback bit cost of slot $t$ against the downlink payload of the same slot,
+\begin{equation}\label{eq:goodput}
+G=\mathbb{E}_t\!\Big[\big(1-b[t]/B_{\mathrm{dl}}\big)\,R[t]\Big],
+\end{equation}
+where $b[t]$ is the feedback-bit charge of slot $t$ (entropy-coded residual
+bits, or the full $1536$-bit re-synchronization on guard slots) and
+$B_{\mathrm{dl}}$ is the downlink payload per slot in bits. Feedback occupies
+uplink resources in FDD, so \eqref{eq:goodput} represents that use as an
+opportunity cost against system throughput. It is an accounting device, not
+a literal partition of the downlink slot, and places fixed-rate and
+variable-rate feedback under the same payload budget. With
+$B_{\mathrm{dl}}=R_{\mathrm{dl}}BT_{\mathrm{slot}}$, $B{=}20$~MHz,
+$T_{\mathrm{slot}}{=}1$~ms and $R_{\mathrm{dl}}{=}5$~bps/Hz, the
+20~MHz-class operating point is $B_{\mathrm{dl}}{=}10^{5}$ bits/slot. We
+also use $B_{\mathrm{dl}}{=}10^{4}$ as a tight-payload point and sweep
+$B_{\mathrm{dl}}$ in Fig.~\ref{fig:goodput}(b).
+
+\section{Proposed Predictive Residual Feedback}\label{sec:method}
+
+\subsection{Grassmann preliminaries}
+The set of $r$-dimensional subspaces of $\mathbb{C}^{N_t}$ is the Grassmann
+manifold $\Gm(N_t,r)$, represented by semi-unitary matrices
+$\mathbf{V}^{\mathsf{H}}\mathbf{V}=\mathbf{I}_r$ modulo right-unitary
+ambiguity. The principal angles between two points
+$\mathbf{X},\mathbf{Y}$ are
+$\theta_i=\arccos\sigma_i(\mathbf{X}^{\mathsf{H}}\mathbf{Y})\in[0,\pi/2]$
+(with $\sigma_i$ the singular values of $\mathbf{X}^{\mathsf{H}}\mathbf{Y}$);
+the logarithm and exponential are exact within the injectivity radius
+$\max_i\theta_i<\pi/2$, which holds for the small inter-slot rotations
+considered here. To retain numerical gauge consistency, including near-zero
+and near-$\pi/2$ principal angles, we evaluate the logarithm through the
+auxiliary $r{\times}N_t$ matrix
+$\mathbf{B}=(\mathbf{X}^{\mathsf{H}}\mathbf{Y})^{\dagger}
+(\mathbf{Y}^{\mathsf{H}}-\mathbf{X}^{\mathsf{H}}\mathbf{Y}\,\mathbf{X}^{\mathsf{H}})$
+and its economy SVD
+$\mathbf{B}^{\mathsf{H}}=\mathbf{U}\bm{\Sigma}\mathbf{V}^{\mathsf{H}}$
+(following the standard construction of the manifold logarithm, whose
+singular values are $\tan\theta_i$~\cite{edelman1998,absil2008optimization}):
+\begin{equation}\label{eq:log}
+\Log_{\mathbf{X}}(\mathbf{Y})
+=\mathbf{U}\,\arctan(\bm{\Sigma})\,\mathbf{V}^{\mathsf{H}},
+\end{equation}
+a matrix in the horizontal tangent space $T_{\mathbf{X}}\Gm$
+($\mathbf{X}^{\mathsf{H}}\tau=0$). The exponential maps a tangent
+$\tau$ (economy SVD
+$\tau=\mathbf{U}_\tau\bm{\Sigma}_\tau\mathbf{V}_\tau^{\mathsf{H}}$) by
+\begin{equation}\label{eq:exp}
+\widetilde{\mathbf{Y}}=
+\mathbf{X}\mathbf{V}_\tau\cos(\bm{\Sigma}_\tau)\mathbf{V}_\tau^{\mathsf{H}}
++\mathbf{U}_\tau\sin(\bm{\Sigma}_\tau)\mathbf{V}_\tau^{\mathsf{H}},
+\end{equation}
+with $\Exp_{\mathbf{X}}(\tau)=\mathrm{orth}(\widetilde{\mathbf{Y}})$,
+where $\mathrm{orth}(\cdot)$ uses QR to re-orthonormalize the closed-form
+result, so $\Exp_{\mathbf{X}}(\tau)$ is exactly semi-unitary. On
+geodesically connected points, the exponential map inverts
+\eqref{eq:log}. In the experiments, the
+median and 99th-percentile chordal errors between
+$\Exp_{\mathbf{X}}(\Log_{\mathbf{X}}(\mathbf{Y}))$ and $\mathbf{Y}$ are both
+$\approx10^{-15}$ at all evaluated speeds from $10$ to $50$~km/h. The
+feedback loop relies on this property because the BS reconstructs the
+correction from its copy of the UE prediction. Any gauge or base-point
+mismatch would otherwise enter the next shared history.
+
+\subsection{Bilateral predictive tracking}
+At slot $t$, both terminals hold the shared history
+$\{\mathbf{V}[t-s]\}_{s=1}^{S}$ ($S{=}20$) of true subspaces. The UE obtains
+this history from pilot-based estimation; the BS uses its post-feedback
+reconstructions, which equal the true subspaces under the standard reliable-
+feedback assumption. Both terminals apply the same one-step predictor $f$,
+so $\hat{\mathbf{V}}_{\mathrm{UE}}[t]=
+\hat{\mathbf{V}}_{\mathrm{BS}}[t]=\hat{\mathbf{V}}[t]$. The UE then reports
+the prediction error,
+\begin{equation}\label{eq:residual}
+\bm{\tau}[t]=\Log_{\hat{\mathbf{V}}[t]}\!\big(\mathbf{V}[t]\big)
+\in T_{\hat{\mathbf{V}}[t]}\Gm .
+\end{equation}
+The BS corrects its prediction with the quantized residual,
+$\mathbf{V}_{\mathrm{BS}}[t]=\Exp_{\hat{\mathbf{V}}[t]}(\hat{\bm{\tau}}[t])$,
+and appends the corrected subspace $\mathbf{V}_{\mathrm{BS}}[t]$ to its
+history.
+
+\subsection{Causality and feedback delay}
+The slot-$t$ prediction uses only
+$\{\mathbf{V}[t-s]\}_{s=1}^{S}$, with all samples preceding $t$, and is
+causal. After receiving the slot-$t$ pilot, the UE forms and
+quantizes $\bm{\tau}[t]$ and returns it on the uplink. Because the link is
+frequency-division duplex, the BS has no direct downlink CSI. Our rate
+analysis assumes zero feedback delay ($\Delta{=}0$ slots): the slot is
+idealized as pilot-first and data-after, with negligible processing latency,
+so $\mathrm{CSI}[t]$ is available for downlink transmission in slot $t$.
+Actual FDD data may be transmitted before this feedback arrives. The
+reported rates are $\Delta{=}0$ upper bounds. Non-zero latency
+would require an ahead-of-time BS prediction before correction; the
+prediction horizon, residual distribution, and guard rate would then change.
+We leave that operating point for future work. The guard
+(Sec.~\ref{sec:drift}) is also causal: because
+the UE knows the true subspace, it identifies a re-synchronization slot
+before transmission.
+
+\subsection{Drift detection and re-synchronization}\label{sec:drift}
+A guard handles rare large prediction errors. The UE evaluates
+$\dch(\hat{\mathbf{V}}[t],\mathbf{V}[t])$ using its true subspace. If this
+quantity exceeds $\delta=0.15$, the UE quantizes and reports the full
+subspace at 6~b/entry (1536~bits), triggering re-synchronization and a reset
+of both histories. In the headline runs the guard never fires at
+10--20~km/h and fires in $0.14\%$ of slots at 30~km/h (five-seed average).
+At higher mobility it
+limits worst-case drift, as quantified in Sec.~\ref{sec:sensitivity}. Each
+re-synchronization re-seeds the histories from the full-subspace report and
+restarts the predictor with a short warm-up window. The reset prevents a
+large residual from propagating through subsequent bilateral predictions.
+
+\subsection{Residual quantization}
+The residual $\bm{\tau}[t]$ is small in magnitude and diffuse. Its
+$2N_tr=256$ real entries have an effective dimension of $30$--$45$
+(participation ratio) over the pooled covariance, and its largest $10\%$ of
+principal components carry only $38$--$49\%$ of the energy. Both statistics
+indicate that no small subset spans the residual, so sparse top-$K$ reporting
+would discard most of its energy.
+Here an \emph{entry} denotes one real scalar component of a complex matrix.
+Both the tangent residual and full subspace contain $2N_tr$
+entries, and every rate is given in b/entry. The total slot payload is
+$2N_tr$ times the per-entry depth: $256$~bits for a residual at 1~b/entry and
+$2048$~bits for a full subspace at 8~b/entry. Its interval is calibrated by
+the 99th percentile
+$\tau_{\max}$ of the observed residual entries. Relative to the
+full-subspace scale $r_{\max}$, $\tau_{\max}$ is $1.7$--$2.7$ orders of
+magnitude smaller (per-speed ratios $2.0{\times}10^{-3}$,
+$8.9{\times}10^{-3}$, and $1.9{\times}10^{-2}$ at 10, 20, and 30~km/h;
+pooled ratio $1.5{\times}10^{-2}$, $1.8$ orders). The full-subspace baseline
+must still span $[-r_{\max},r_{\max}]$. Thus the two reports have the same
+number of real entries but require substantially different resolution over
+their respective ranges.
+
+Two quantizers are evaluated:
+\begin{itemize}
+\item \emph{Uniform scalar quantization} at $b$ bits per real/imaginary
+entry over $[-\tau_{\max},\tau_{\max}]$, costing
+$2b\,N_tr=256b$ bits per slot.
+\item \emph{Lloyd--Max quantization with entropy coding}. For each rate
+$b\in\{1,2,3,4\}$, an optimal scalar codebook is designed offline by
+Lloyd--Max iteration~\cite{lloyd1982,gersho1992vq} on the empirical residual
+distribution (identical at both terminals). Because the residual indices
+are strongly peaked around zero, arithmetic coding of the index
+stream~\cite{witten1987arithmetic,cover2006elements} compresses the
+fixed-length rate by a
+further $17$--$39\%$. The full-subspace baseline gains no comparable
+benefit, since its indices are near-uniform.
+\end{itemize}
+The Lloyd--Max codebooks are designed once from a calibration set of
+residuals and reused; no online codebook adaptation is assumed. Both
+terminals store the same levels and entropy model, so codebook updates incur
+no per-slot signaling in the reported rates.
+
+\paragraph{Rate intuition.}
+Let the one-step prediction chordal error be $\varepsilon$. In the
+small-angle regime, $\|\bm{\theta}\|_2\approx\varepsilon$ and the residual
+entries scale as $\tau\sim\theta_i$. The quantizer range then contracts from
+$r_{\max}$ to
+$\tau_{\max}\approx(2{\times}10^{-3}$--$2{\times}10^{-2})\,r_{\max}$, a
+factor of $50$--$500$. At fixed step size, uniform quantization would require
+$\log_2(r_{\max}/\tau_{\max})\approx 6$--$9$ fewer bits per real entry. The
+measured saving at comparable or lower NMSE is $7$--$10\times$
+(Sec.~\ref{sec:residstats}). It is smaller because the empirical comparison
+uses fixed low per-entry depths rather than matched distortion, and because it
+additionally exploits the residual distribution and the entropy coder. This
+scaling argument is heuristic and does not constitute a bound.
+
+\subsection{Bilateral algorithm and complexity}
+Algorithm~\ref{alg:loop} gives the per-slot operations at both terminals.
+Their shared history and predictor yield identical one-step predictions. The
+UE reports the quantized Riemannian residual, which the BS applies at the
+common prediction. Per-slot computation is dominated by two to three
+$N_t{\times}r$ economy SVDs: one tangent step maintains each terminal's
+history, the UE evaluates one residual logarithm, and the BS evaluates one
+exponential. A QR factorization re-orthonormalizes the result; prediction and
+quantization require only linear operations or table lookups.
+Table~\ref{tab:complexity} lists the costs and storage. The default
+persistence configuration evaluates no neural network online; its predictor
+and scalar codebook storage are negligible compared with the matrix
+operations required by the manifold maps.
+
+\begin{algorithm}[t]
+\caption{Predictive tangent-space residual feedback (per slot $t$,
+bilateral).}
+\label{alg:loop}
+\begin{algorithmic}[1]
+\REQUIRE shared history $\{\mathbf{V}[t-s]\}_{s=1}^{S}$; predictor $f$;
+Lloyd--Max codebook $\mathcal{C}_b$ for rate $b$;
+arithmetic coder $\mathcal{A}$
+\STATE UE: tangent history $\tau_{t-k}{=}\Log_{\mathbf{V}[t-k-1]}(\mathbf{V}[t-k])$,
+$k{=}1,\dots,S$
+\STATE UE: $\hat{\tau}_t \leftarrow f(\{\tau_{t-k}\}_{k=1}^{S})$;
+$\hat{\mathbf{V}}[t] \leftarrow \Exp_{\mathbf{V}[t-1]}(\mathrm{flat}^{-1}(\hat{\tau}_t))$
+\IF{$\dch(\hat{\mathbf{V}}[t],\mathbf{V}[t]) > \delta$}
+  \STATE resync: UE feeds back the full subspace at 6~b/entry (1536~bits);
+  both terminals re-seed their histories from it
+\ELSE
+\STATE UE: $\bm{\tau}_t \leftarrow \Log_{\hat{\mathbf{V}}[t]}(\mathbf{V}[t])$
+\COMMENT{prediction residual}
+\STATE UE: $i \leftarrow \mathrm{LM}_b\big(\mathrm{real}/\mathrm{imag}(
+\bm{\tau}_t)\big)$ \COMMENT{scalar quantize, $2^b$ levels}
+\STATE UE: $c \leftarrow \mathcal{A}.\mathrm{encode}(i)$; transmit $c$
+\STATE BS: $i \leftarrow \mathcal{A}.\mathrm{decode}(c)$;
+$\hat{\bm{\tau}}_t \leftarrow \mathrm{LM}_b^{-1}(i)$
+\STATE BS: $\hat{\mathbf{V}}^{\mathrm{BS}}[t] \leftarrow \Exp_{\hat{\mathbf{V}}[t]}(
+\hat{\bm{\tau}}_t)$
+\STATE both: append corrected $\hat{\mathbf{V}}^{\mathrm{BS}}[t]$ to history (UE
+appends the true $\mathbf{V}[t]$)
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+\begin{table}[t]
+\centering
+\caption{Per-slot complexity of the proposed link
+($N_t{=}32$, $r{=}4$, $D{=}2N_tr{=}256$; $T_{\mathrm{tr}}$ is the offline
+training-set length).}
+\label{tab:complexity}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llc}
+\toprule
+Operation & Cost per slot (each side) & Storage \\
+\midrule
+Log / Exp (economy SVDs $+$ QR)
+ & $\mathcal{O}(N_t r^2)$ each & -- \\
+Predictor: persistence & $\mathcal{O}(D)$ & -- \\
+Predictor: const-velocity & $\mathcal{O}(D)$ & -- \\
+Predictor: AR(4) & $\mathcal{O}(4D)$; offline LS $\mathcal{O}(T_{\mathrm{tr}} D)$ & $4D$ coeffs \\
+Predictor: PatchTST & $\mathcal{O}(L_{\mathrm{p}} n_{\ell} d_{\mathrm{m}}^2)$ fwd & $\mathcal{O}(10^5)$ params \\
+Quantize (LM lookup) & $\mathcal{O}(D)$ & $2^b$ levels / rate \\
+Arithmetic code & $\mathcal{O}(D)$ & coder state \\
+Codebook ($b{=}1{:}4$) & -- & 30 levels (negligible) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Simulation Results}\label{sec:results}
+
+\subsection{Setup}
+Table~\ref{tab:setup} lists the parameters. Each scenario contains 1000 test
+slots after a 21-slot initialization window. Means and sample standard
+deviations are computed over 5 independent channel realizations. The
+baselines are zero-order hold (``Hold''), a no-feedback manifold Kalman
+filter (``MKF'') with a rotational constant-turn model, and full-subspace
+feedback (FSF). FSF quantizes the current true subspace in every slot at
+$b_{\mathrm{f}}\in\{2,3,4,5,6,8\}$~b/entry (512--2048~bits/slot). These
+rates cover the coarse-to-fine FSF curve used in the Pareto comparison. The re-synchronization report uses the same
+6~b/entry scalar quantization as the corresponding FSF operating point,
+and guard-slot payloads are included in the reported averages. We evaluate
+wins by two criteria:
+\begin{itemize}
+\item \emph{Loose:} entropy-coded bits $\le$ baseline bits and
+NMSE $\le 1.05\times$ baseline NMSE.
+\item \emph{Strict (Pareto dominance):} entropy-coded bits $<$
+baseline bits and NMSE $<$ baseline NMSE.
+\end{itemize}
+Both criteria produce the same count because the proposed scheme uses fewer
+bits and attains lower NMSE at each included comparison. The strict count is
+used below.
+
+\begin{table}[t]
+\centering
+\caption{Simulation parameters.}
+\label{tab:setup}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+Antennas & $N_t{=}32$, $N_r{=}4$, rank $r{=}4$ \\
+Channel & 3GPP-like clustered, $L{=}8$ rays, 3.5~GHz \\
+Slot duration / SNR & $T_s{=}1$~ms / 10~dB \\
+UE speeds & 10, 20, 30~km/h (sensitivity: up to 50) \\
+History length / seeds & $S{=}20$ / 5 seeds \\
+Drift threshold $\delta$ & 0.15 (chordal) \\
+Resync / residual rates & 6~b/entry / $b\in\{1,2,3,4\}$~b/entry \\
+\multicolumn{2}{l}{($1$ entry $=1$ real scalar; total $=2N_tr{=}256$)} \\
+Test slots per run & 1000 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Predictor audit}\label{sec:audit}
+Before fixing the predictor we compare four candidates on the one-step
+prediction error (median chordal distance over the test set, 5-seed
+average). All predictors operate on the flattened tangent history
+$\tau_{t-k}=\Log_{\mathbf{V}[t-k-1]}(\mathbf{V}[t-k])\in\mathbb{R}^{D}$ with
+$D{=}2N_tr{=}256$, and propose $\hat\tau_t$. Here $\mathrm{flat}(\cdot)$ is the
+$\mathrm{vec}$ map identifying a $N_t{\times}r$ matrix with its $D$ real
+entries, so $\mathrm{flat}^{-1}$ in Algorithm~\ref{alg:loop} returns the flat
+tangent vector to a matrix:
+\begin{itemize}
+\item \emph{Persistence}: $\hat\tau_t=\tau_{t-1}$, a zero-order hold in
+the tangent space. This differs from the identity map on the manifold,
+which would require parallel-transporting $\tau_{t-1}$ from
+$T_{\mathbf{V}[t-2]}$ to $T_{\mathbf{V}[t-1]}$. The two operators agree to
+first order under the small inter-slot rotations considered here, and the
+hold is applied at the current base point $\mathbf{V}[t-1]$ in both cases.
+No training.
+\item \emph{Constant-velocity}: $\hat\tau_t=2\tau_{t-1}-\tau_{t-2}$,
+linear extrapolation of the last tangent step along the geodesic.
+\item \emph{AR(4)}: $\hat\tau_t=\sum_{k=1}^{4}a_k\tau_{t-k}$, with
+coefficients $a_k\in\mathbb{R}^{D}$ fit by least squares on the training
+tangents (per feature), following classical autoregressive fading-channel
+prediction~\cite{duelhallen2007,baddour2005}.
+\item \emph{PatchTST}~\cite{nie2023patchtst}: a transformer with
+$d_{\mathrm{m}}{=}64$, $4$ attention heads, $2$ layers,
+$d_{\mathrm{ff}}{=}128$, patch length $4$ / stride $4$, trained for $30$
+epochs (Adam, learning rate $10^{-4}$, gradient clip norm $1.0$, batch
+size $64$, MSE loss) on length-$20$ tangent sequences with per-feature
+$z$-score standardization.
+\end{itemize}
+Fig.~\ref{fig:audit} shows that persistence has the lowest error at all
+speeds ($1.2{\times}10^{-3}$, $4.7{\times}10^{-3}$, and
+$1.1{\times}10^{-2}$ at 10/20/30~km/h), whereas PatchTST has the highest
+($5.6{\times}10^{-3}$, $1.8{\times}10^{-2}$, and
+$3.6{\times}10^{-2}$). The learned forecaster does not justify its
+complexity on these short, slowly drifting geodesic sequences. We use
+persistence for all subsequent feedback results, whose gains then cannot be
+attributed to training data or neural-network capacity. A more accurate
+plug-in predictor would reduce the residual without changing the feedback
+architecture.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_predictor_audit.pdf}
+\caption{One-step prediction error (median chordal distance, 5-seed mean,
+log scale) for four predictors. Persistence is the most accurate at every
+speed; PatchTST is the least accurate.}
+\label{fig:audit}
+\end{figure}
+
+\subsection{Residual dynamic range and coding rate}\label{sec:residstats}
+The rate reduction follows from the dynamic range of
+$\bm{\tau}[t]=\Log_{\hat{\mathbf{V}}[t]}(\mathbf{V}[t])$. Over the same
+5-seed $\times$ 3-speed data used throughout the evaluation, the pooled
+99th-percentile residual-entry magnitude is
+$\tau_{\max}=6.39{\times}10^{-3}$; the maximum full-subspace entry magnitude
+is $r_{\max}=0.438$, giving
+$\tau_{\max}/r_{\max}=1.46{\times}10^{-2}$, a factor of approximately $68$ (about
+$1.8$ orders of magnitude). At 10, 20, and 30~km/h, the
+corresponding ratios are $2.0{\times}10^{-3}$, $8.9{\times}10^{-3}$, and
+$1.9{\times}10^{-2}$, respectively, placing the residual $1.7$--$2.7$
+orders of magnitude below the full-subspace scale.
+
+Fig.~\ref{fig:resid}(a) plots the empirical CDF of $|\text{entry}|$ for the
+residual and full subspace on a logarithmic axis. Residual entries are
+concentrated below $10^{-2}$, while full-subspace entries extend to
+$\approx 0.4$, consistent with the $\tau_{\max}/r_{\max}$ ratio. Panel~(b)
+compares fixed-length and entropy-coded rates for 1--4~b/entry Lloyd--Max
+residual quantization with the 2048-bit FSF 8~b/entry reference. Interval
+contraction provides the main $7$--$10\times$ reduction; arithmetic coding
+removes a further $17$--$39\%$ because residual indices cluster near zero.
+At 1~b/entry, the nominal 256-bit rate becomes 205--212~bits, corresponding
+to $0.80$--$0.83$~b per real scalar entry ($1.60$--$1.66$~b per complex
+entry) instead of the nominal $1.0$~b/entry. At 2~b/entry, the entropy is
+$1.22$--$1.54$~b per real entry, or 313--394~bits compared with 512. FSF
+indices are nearly uniform and offer no comparable entropy reduction.
+Panel~(c) gives the per-slot payload. The guard never fires at 10 or
+20~km/h and fires in $0.14\%$ of slots at 30~km/h (five-seed average). The usual worst-case payload is the fixed 256-bit
+residual, with the gated 1536-bit re-synchronization report providing the
+absolute ceiling at higher mobility (Sec.~\ref{sec:limits}). All entropy
+rates are Lloyd--Max codebook rates; the coder model is re-estimated on the
+pooled 5-seed ensemble. A single design-time codebook and entropy model,
+calibrated once and applied unchanged to every realization, yields $203$,
+$210$, and $219$~bits at $10$, $20$, and $30$~km/h. These achievable deployment
+rates are the headline, since they require no per-slot knowledge of the
+realization. Re-estimating the codebook on each realization gives $205$, $209$,
+and $212$~bits, an optimistic bound, because the codebook is fitted on the
+same residual it then encodes. The two conventions differ by at most
+$10$~bits.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/fig_residual_stats.pdf}
+\caption{Residual statistics over the 5-seed $\times$ 3-speed pool.
+(a)~CDF of entry magnitude for the prediction residual (red) and full
+subspace. (b)~Entropy-coded and fixed-length residual bits per slot, with the
+2048-bit FSF 8~b/entry reference. (c)~Per-slot payload: median, 95th
+percentile, and maximum at 10--30~km/h, with the 1536-bit
+re-synchronization fallback shown as the worst-case ceiling.}
+\label{fig:resid}
+\end{figure*}
+
+\subsection{Rate--distortion comparison}\label{sec:rd}
+Fig.~\ref{fig:rd} shows rate--distortion results at the three speeds. FSF
+NMSE decreases from $3.6{\times}10^{-1}$ at 512~bits to
+$5.0{\times}10^{-5}$ at 2048~bits. Up to the 1536-bit FSF rate, the proposed
+Lloyd--Max frontier is uniformly lower. Its entropy-coded 1-bit/entry point
+uses $203$--$219$~bits and gives NMSE
+$6.61{\times}10^{-6}{\pm}5.4{\times}10^{-6}$ at 10~km/h,
+$6.10{\times}10^{-5}{\pm}3.9{\times}10^{-5}$ at 20~km/h, and
+$2.28{\times}10^{-4}{\pm}1.1{\times}10^{-4}$ at 30~km/h. These values are
+$3.6$--$124\times$ below that of 6-bit/entry FSF (1536~bits,
+$8.2{\times}10^{-4}$) with a $7.2\times$ reduction in feedback.\footnote{Relative to a preliminary evaluation, we corrected a reconstruction-side error in the feedback loop. All residual statistics and rates reported here were recomputed with the corrected implementation.} The outcome
+against 8~b/entry FSF (2048~bits,
+$5.0{\times}10^{-5}{\pm}9.9{\times}10^{-6}$) depends on speed: the 1-bit
+point has $7.6\times$ lower NMSE at 10~km/h, but is $1.2\times$ worse at
+20~km/h and $4.6\times$ worse at 30~km/h. The 3-bit/entry variant
+($539$--$578$~bits) has at least $1.7\times$ lower NMSE at all three speeds.
+Under both win criteria, the proposed frontier Pareto-dominates all six FSF
+rates for all three speeds and five seeds ($90/90$ comparisons; $6/6$ for
+each seed): for every FSF point, a proposed point uses no more bits and has
+lower NMSE. This is a frontier comparison, since the 3-bit residual point
+may serve as the comparator for the 2048-bit FSF point. Uniform quantization
+approaches the same high-rate distortion, but at 30~km/h and 1~b/entry its
+NMSE is $3.0{\times}10^{-3}$, compared with $2.3{\times}10^{-4}$ for
+Lloyd--Max; codebook design is decisive at low rates.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/fig_rate_distortion.pdf}
+\caption{Rate--distortion comparison at 10, 20 and 30~km/h (5-seed mean,
+error bars: $\pm$1 standard deviation). The proposed Lloyd--Max residual
+feedback (red circles; entropy-coded rate) dominates the full-subspace
+feedback baseline (blue squares) in the Pareto sense: for each FSF rate
+point there is a proposed point at no more bits with lower NMSE. The
+uniform variant (red triangles) shows the same trend.}
+\label{fig:rd}
+\end{figure*}
+
+\subsection{Effect of mobility}
+Fig.~\ref{fig:mobility} tracks NMSE versus speed at fixed configurations.
+Hold degrades from $1.50{\times}10^{-4}{\pm}6.8{\times}10^{-5}$ to
+$1.34{\times}10^{-3}{\pm}6.2{\times}10^{-4}$, and MKF from
+$4.70{\times}10^{-5}{\pm}2.1{\times}10^{-5}$ to
+$1.19{\times}10^{-3}{\pm}4.9{\times}10^{-4}$. Prediction without feedback
+cannot follow the faster phase rotation. The 1-bit scheme changes more
+slowly, from $6.6{\times}10^{-6}$ to $2.3{\times}10^{-4}$, and at 30~km/h
+is more accurate than both zero-feedback baselines, including MKF. The
+2048-bit full-subspace baseline remains more accurate at 30~km/h
+($5.0{\times}10^{-5}$); Sec.~\ref{sec:goodput} accounts for its larger
+payload.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_mobility.pdf}
+\caption{Subspace NMSE versus UE speed (5-seed mean $\pm$1 std). The
+zero-feedback baselines degrade steeply with speed, while the proposed
+1-bit/entry scheme degrades far more slowly and beats the no-feedback
+manifold Kalman filter at 30~km/h; the $8$~b/entry full-subspace point,
+which spends an order of magnitude more bits, remains more accurate at
+20--30~km/h (Sec.~\ref{sec:goodput}).}
+\label{fig:mobility}
+\end{figure}
+
+\subsection{Statistical robustness}
+Table~\ref{tab:seeds} gives 5-seed statistics for the main comparison. Each
+seed yields the same $6/6$ win pattern, and the NMSE standard deviations
+remain within one order of magnitude of their means. The same pooled
+codebook and arithmetic-coder model are used for the seedwise rates; no
+separate rate model is fitted to an individual realization. Across the 15
+runs, the re-synchronization rate is below $0.2\%$; it reaches $0.14\%$ at
+30~km/h (Sec.~\ref{sec:sensitivity}). The tabulated rates consist almost
+entirely of residual feedback.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Five-seed statistics (mean~$\pm$~std) of the headline comparison.
+Bits are the entropy-coded per-realization rates of
+Sec.~\ref{sec:residstats} (codebook and coder model re-estimated on each
+realization); a single design-time codebook and entropy model applied
+unchanged to every realization gives $203$/$210$/$219$~bits
+(10/20/30~km/h), within $10$~bits of the values reported
+here. ``Frontier wins/6'' counts, for each seed, the number of FSF operating
+points that \emph{some} proposed point (1 or 3~b/entry) Pareto-dominates; it
+is a frontier comparison, not a claim that the 1~b/entry point alone beats
+every FSF rate.}
+\label{tab:seeds}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{3}{c}{UE speed} \\
+\cmidrule{2-4}
+Method (metric) & 10 km/h & 20 km/h & 30 km/h \\
+\midrule
+Proposed LM 1 b/entry & & & \\
+\quad NMSE & $6.61\mathrm{e}{-6}$ & $6.10\mathrm{e}{-5}$ & $2.28\mathrm{e}{-4}$ \\
+\quad $\pm$std & $5.4\mathrm{e}{-6}$ & $3.9\mathrm{e}{-5}$ & $1.1\mathrm{e}{-4}$ \\
+\quad bits (entropy) & $205{\pm}69$ & $209{\pm}63$ & $212{\pm}63$ \\
+\addlinespace
+Proposed LM 3 b/entry & & & \\
+\quad NMSE & $8.11\mathrm{e}{-7}$ & $7.81\mathrm{e}{-6}$ & $2.92\mathrm{e}{-5}$ \\
+\quad bits (entropy) & $539$ & $566$ & $578$ \\
+\addlinespace
+FSF 8 b/entry & & & \\
+\quad NMSE & $5.00\mathrm{e}{-5}$ & $5.08\mathrm{e}{-5}$ & $5.01\mathrm{e}{-5}$ \\
+\quad $\pm$std & $9.9\mathrm{e}{-6}$ & $1.1\mathrm{e}{-5}$ & $9.3\mathrm{e}{-6}$ \\
+\quad bits (fixed) & \multicolumn{3}{c}{2048} \\
+\addlinespace
+Hold (NMSE) & $1.50\mathrm{e}{-4}$ & $5.95\mathrm{e}{-4}$ & $1.34\mathrm{e}{-3}$ \\
+\quad $\pm$std & $6.8\mathrm{e}{-5}$ & $2.8\mathrm{e}{-4}$ & $6.2\mathrm{e}{-4}$ \\
+MKF (NMSE) & $4.70\mathrm{e}{-5}$ & $3.98\mathrm{e}{-4}$ & $1.19\mathrm{e}{-3}$ \\
+\quad $\pm$std & $2.1\mathrm{e}{-5}$ & $1.6\mathrm{e}{-4}$ & $4.9\mathrm{e}{-4}$ \\
+\addlinespace
+Frontier wins per seed (of 6) & $[6,6,6,6,6]$ & $[6,6,6,6,6]$ & $[6,6,6,6,6]$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Sensitivity to guard threshold and history length}\label{sec:sensitivity}
+The guard threshold $\delta$ and history length $S$ are the two detector
+parameters. We sweep $\delta\in\{0.10,0.15,0.20\}$ and
+$S\in\{10,20,40\}$ over the same five seeds, extending the speed to
+$50$~km/h (Fig.~\ref{fig:sensitivity}). For $S{=}20$ and
+$\delta{=}0.15$, the firing rate is $0\%$ at 10 and 20~km/h, $0.14\%$ at
+30~km/h, $2.8\%$ at 40~km/h, and $5.8\%$ at 50~km/h. The corresponding
+median persistence-prediction drift increases from $0.004$ to $0.094$
+chordal. With $\delta{=}0.10$, the guard remains inactive only through
+20~km/h, then fires in $2.8\%$ of slots at 30~km/h and $48.3\%$ at 50~km/h,
+where the 99th-percentile drift $0.175$ exceeds $\delta$. Increasing
+$\delta$ to $0.20$ keeps the firing rate below $1.3\%$ throughout the sweep.
+History length has little effect
+(Fig.~\ref{fig:sensitivity}(d), $\delta{=}0.15$); the same holds at the
+tighter $\delta{=}0.10$ and 50~km/h, where the rates
+for $S{=}10,20,40$ are $48.3\%/48.3\%/48.1\%$, a relative spread below
+$0.4\%$. Persistence uses only the last tangent; $S$ changes only the
+warm-up interval. With the gauge-consistent pair
+\eqref{eq:log}--\eqref{eq:exp}, the whole-step and residual-step round-trip
+errors have median and 99th percentile $\approx10^{-15}$ at all speeds up to
+50~km/h. The binding constraint at high mobility is the drift-driven guard
+rate, not map closure.
+
+We also ran the complete feedback loop at 40 and 50~km/h to measure this
+cost. At 40~km/h, the guard fires in $2.8\%$ of slots and the 1-bit link
+reaches NMSE $5.05{\times}10^{-4}{\pm}1.6{\times}10^{-4}$ at
+$249{\pm}96$~bits/slot, compared with $212{\pm}63$~bits at 30~km/h. It
+remains more accurate than the 6~b/entry FSF point
+($8.34{\times}10^{-4}$) and both zero-feedback baselines (Hold
+$2.37{\times}10^{-3}$, MKF $2.43{\times}10^{-3}$). At 50~km/h, the firing
+rate increases to $5.8\%$, the average payload to $289{\pm}138$~bits/slot,
+and the NMSE to $1.02{\times}10^{-3}{\pm}2.3{\times}10^{-4}$. The
+6~b/entry FSF baseline is then more accurate
+($8.40{\times}10^{-4}$), without prediction, and the per-seed win count
+against the FSF sweep drops from $6/6$ to $5.6/6$. At this speed the
+prediction residual approaches the range representable with 1~b/entry. The
+fallback restores the subspace and re-seeds the histories, preventing
+divergence, but no longer preserves a rate advantage over full-subspace
+feedback. We restrict the headline claims to 10--40~km/h and treat 50~km/h
+as a boundary case.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_sensitivity.pdf}
+\caption{Sensitivity of the drift guard and manifold maps (5-seed mean).
+(a)~Guard firing rate versus mobility for the three thresholds at $S{=}20$.
+(b)~Firing rate versus $\delta$ per speed. (c)~Round-trip
+logarithm/exponential closure of the residual and whole steps, both at
+machine precision, with the median inter-slot principal angle.
+(d)~Firing rate versus history length $S$ at $\delta{=}0.15$. A point that
+never fires is drawn as an open marker on the $3{\times}10^{-4}$ axis floor,
+so that a zero rate is not read as a small positive one.}
+\label{fig:sensitivity}
+\end{figure}
+
+\subsection{Adaptive guard and structured re-synchronization}\label{sec:guardadapt}
+The threshold and re-synchronization payload remain fixed in the preceding
+design. We next evaluate statistics-driven alternatives for both.
+
+\paragraph{Adaptive threshold.}
+A fixed $\delta$ produces speed-dependent protection. With
+$\delta{=}0.15$, the guard never fires below $30$~km/h because the observed
+drift, $0.004$--$0.036$, is a factor of $4$--$38$ below the threshold. The
+same setting fires in $5.8\%$ of slots at $50$~km/h
+(Fig.~\ref{fig:guardresync}(a), blue). The absolute threshold
+provides almost no intervention in the most predictable regime and incurs
+its largest payload where prediction is weakest. We replace the constant
+with the causal rule
+\begin{equation}\label{eq:adaptdelta}
+\delta_t=\mathrm{clip}\!\Big(\hat q_{1-r^{*}}\big(\{d_{t-W},\dots,d_{t-1}\}\big),
+\;\delta_{\mathrm{min}},\;\delta_{\mathrm{max}}\Big),
+\end{equation}
+where $d_t$ is the observed persistence drift and $\hat q$ is an empirical
+quantile over the preceding $W$ slots. The UE already computes $d_t$, so the
+rule needs neither side information nor deployment-specific tuning. With
+$W{=}200$, target rate $r^{*}{=}1\%$, and clip bounds $\delta_{\min}{=}0.005$, $\delta_{\max}{=}0.5$, it holds the realized firing rate to
+$1.3$--$2.0\%$ from $10$ to $50$~km/h; the fixed threshold spans
+$0.00$--$5.85\%$. A looser $5\%$ target is also tracked, spanning
+$3.0$--$7.0\%$ over the same speeds (Fig.~\ref{fig:guardresync}(a)),
+confirming that the rule follows a prescribed firing rate rather than one
+operating point. The median adaptive threshold scales from
+$0.020$ to $0.172$ with the drift level (Fig.~\ref{fig:guardresync}(b)), and
+$r^{*}$ replaces $\delta$ as the single dimensionless control parameter. At 10--20~km/h the $1.3$--$2.0\%$ realized firing, charged at the $1536$-bit report, costs only $\approx20$--$30$~bits/slot, a negligible overhead.
+
+\paragraph{Structured re-synchronization.}
+The current report scalar-quantizes the full subspace at 6~b/entry
+(1536~bits). Coarsening this unstructured report creates a rate--accuracy
+cliff. At 50~km/h, 4~b/entry (1024~bits) yields NMSE
+$1.5{\times}10^{-2}$, which is worse than retaining the drifted prediction
+without transmission ($8.7{\times}10^{-3}$). The report becomes useful only
+at $5$--$6$~b/entry (Fig.~\ref{fig:guardresync}(c), purple;
+Table~\ref{tab:resync}).
+The Riemannian drift tangent
+$\Log_{\hat{\mathbf{V}}[t]}(\mathbf{V}[t])$ is highly structured: its first
+principal direction
+contains $\approx 95\%$ of the energy at every speed where the guard fires.
+The drift is strongly anisotropic, dominated by a single
+rotation. This concentration suggests a rank-$k$ report containing the $k$
+leading principal directions,
+\begin{equation}\label{eq:rankreport}
+\bm{\tau}\approx\mathbf{U}_k\operatorname{diag}(\bm\theta_k)\mathbf{V}_k^{\mathsf H},
+\qquad b=k\,b_\theta+2\,b_u(N_t+r)\,k
+\end{equation}
+which is more accurate than unstructured quantization at the same payload.
+With $b_\theta{=}6$ and $b_u{=}6$~bit, a rank-1 report uses $438$~bit and
+gives NMSE $6.2{\times}10^{-4}$. It is more accurate than the 1536-bit
+unstructured report ($8.2{\times}10^{-4}$) and provides a $3.5\times$
+payload reduction. A rank-2 report uses $876$~bit and reaches
+$7.8{\times}10^{-5}$, improving accuracy by one order of magnitude with a
+$1.75\times$ payload reduction. At
+50~km/h, rank-1 and rank-2 reporting reduce average feedback from $290$ to
+$226$ and $251$~bit/slot, respectively, a $13$--$22\%$ reduction. Below
+$\approx 40$~km/h the guard never fires, so these reports leave the
+10--30~km/h results unchanged. A two-stage implementation could send rank-1
+first and escalate to rank-2 if the next slot also triggers the guard.
+
+One caveat applies. In our simulation, both terminals
+have access to true subspaces, so we do not model the practical scenario
+where the BS history is re-seeded from a coarse rank-limited report. The rank-1
+and rank-2 savings characterize the instantaneous report rather than
+the accumulated closed-loop history: they are idealized upper bounds pending
+closed-loop validation under practical CSI estimation noise, not measured
+closed-loop gains. Measuring the interaction among the guard, report,
+predictor, and noisy UE estimates requires a separate closed-loop study.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Re-synchronization report at $50$~km/h (5-seed mean over the slots
+where the guard fires; the drift tangent is $\approx95\%$ rank-1). Payload
+in bits, feedback in bit/slot. The unstructured family is worse than
+sending nothing below $5$~bit/entry --- $1536$~bit is its floor --- whereas
+the rank-limited report dominates it at a fraction of the payload. The
+last column is the \emph{total} average feedback (residual plus
+re-synchronization), whose residual-only floor is $212$~bit/slot.}
+\label{tab:resync}
+\begin{tabular}{lccc}
+\toprule
+Report & payload & NMSE & bit/slot \\
+\midrule
+No re-sync (drifted pred.) & $0$ & $8.7{\times}10^{-3}$ & $212$ \\
+\addlinespace
+\multicolumn{4}{l}{\emph{Unstructured full-subspace report:}} \\
+\;\;4 b/entry & $1024$ & $1.5{\times}10^{-2}$ & $260$ \\
+\;\;6 b/entry (curr.) & $1536$ & $8.2{\times}10^{-4}$ & $290$ \\
+\;\;8 b/entry & $2048$ & $5.0{\times}10^{-5}$ & $320$ \\
+\addlinespace
+\multicolumn{4}{l}{\emph{Rank-limited report ($6$~bit/direction):}} \\
+\;\;rank-1 & $438$ & $6.2{\times}10^{-4}$ & $226$ \\
+\;\;rank-2 & $876$ & $7.8{\times}10^{-5}$ & $251$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/fig_guard_resync.pdf}
+\caption{Adaptive guard and structured re-synchronization (5-seed mean).
+(a)~Guard firing rate versus mobility: the fixed threshold
+$\delta{=}0.15$ never fires below $30$~km/h and fires in $5.8\%$ of slots at
+$50$~km/h, whereas the causal rule \eqref{eq:adaptdelta} holds $1.3$--$2.0\%$
+with a $1\%$ target and $3.0$--$7.0\%$ with a $5\%$ target; a point that never
+fires is drawn as an open marker on the $10^{-2}$ axis floor.
+(b)~The adaptive threshold auto-scales with the drift level.
+(c)~Re-synchronization rate--accuracy at $50$~km/h: the unstructured
+full-subspace report (purple) is worse than transmitting nothing below
+$5$~bit/entry, while the rank-limited report (red, amber) exploits the
+rank-1 structure of the drift and beats the $1536$-bit report at a
+fraction of the payload.}
+\label{fig:guardresync}
+\end{figure*}
+
+\subsection{Downlink spectral efficiency and effective goodput}\label{sec:goodput}
+Table~\ref{tab:goodput} reports achievable downlink SE
+($\rho{=}10$~dB) and overhead-aware goodput \eqref{eq:goodput} at 30~km/h,
+the highest mobility in the main evaluation. Results at 10--20~km/h have the
+same ordering with smaller margins. SE does not distinguish the feedback
+schemes: all of them, including idealized zero-feedback Hold, lie within
+$0.03\%$ of perfect CSI. The eigenvalues of
+$\mathbf{H}\hat{\mathbf{V}}\hat{\mathbf{V}}^{\mathsf{H}}\mathbf{H}^{\mathsf{H}}$
+depend on subspace error only to second order in the principal angles. Once
+NMSE is below $\approx10^{-4}$, the single-user rate is saturated. At this
+SNR and array size, single-user rate does not justify subspace
+feedback. After feedback is charged as an opportunity cost, idealized Hold,
+which retains $\mathbf{V}[t-1]$ without feedback, exceeds every realizable
+feedback scheme at the tight payload: $25.44$ versus $24.90$~bps/Hz for the
+1-bit link. Lower subspace NMSE is measurable here without producing a
+separable SE gain in this saturated single-user regime. The residual link
+instead controls NMSE and drift
+(Secs.~\ref{sec:rd}--\ref{sec:sensitivity}). Rate may become more sensitive
+to subspace accuracy at higher SNR, larger $N_t$, or under
+interference-limited multi-user operation (Sec.~\ref{sec:muzf}).
+
+Among realizable feedback schemes, the overhead term does distinguish the
+methods. At matched accuracy, the 3-bit/entry variant ($578$~bits, NMSE
+$2.9{\times}10^{-5}$) is compared with 8-bit/entry FSF ($2048$~bits, NMSE
+$5.0{\times}10^{-5}$). The proposed link forfeits $5.8\%$ of perfect-CSI
+goodput at $B_{\mathrm{dl}}{=}10^{4}$ and $0.61\%$ at
+$B_{\mathrm{dl}}{=}10^{5}$; the corresponding FSF losses are $20.5\%$ and
+$2.0\%$. This yields a $3.5\times$ reduction in feedback load and a
+$3.7$~bps/Hz ($15.6\%$ relative) gain at the tight payload, with the same
+ordering at the 20~MHz-class point. We use the most accurate FSF setting,
+8~b/entry, as the comparator. The 6~b/entry alternative is $16\times$ less
+accurate and loses on both axes (Sec.~\ref{sec:rd}). The sweep in
+Fig.~\ref{fig:goodput}(b) follows feedback load: the FSF--proposed gap grows
+as the payload decreases.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Downlink SE and effective goodput at 30~km/h (5-seed
+mean~$\pm$~std, $\rho{=}10$~dB). Bits are the entropy-coded rates of
+Table~\ref{tab:seeds}. Hold is an idealized zero-feedback reference (the BS
+retains $\mathbf{V}[t-1]$ at no cost), shown to make the rate insensitivity
+visible. $\Delta$SE is relative to perfect CSI and is rounded to
+$0.01\%$: all schemes agree with perfect CSI to within the 5-seed
+estimator noise ($<0.05\%$), so no scheme is read as exceeding it.}
+\label{tab:goodput}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Scheme & SE (bps/Hz) & $\Delta$SE & bits/slot &
+\multicolumn{1}{c}{$G$@$10^{4}$ / $G$@$10^{5}$} \\
+\midrule
+Perfect CSI & $25.452{\pm}3.149$ & --- & $0$ &
+\multicolumn{1}{c}{$25.452$ / $25.452$} \\
+Proposed 1 b & $25.444{\pm}3.146$ & $-0.03\%$ & $212{\pm}63$ &
+\multicolumn{1}{c}{$24.904$ / $25.390$} \\
+Proposed 3 b & $25.444{\pm}3.146$ & $-0.03\%$ & $578$ &
+\multicolumn{1}{c}{$23.975$ / $25.297$} \\
+FSF 8 b/entry & $25.452{\pm}3.147$ & $\approx 0$ & $2048$ &
+\multicolumn{1}{c}{$20.240$ / $24.931$} \\
+Hold (idealized) & $25.445{\pm}3.144$ & $-0.03\%$ & $0$ &
+\multicolumn{1}{c}{$25.445$ / $25.445$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_goodput.pdf}
+\caption{Downlink SE and effective goodput (5-seed mean $\pm$1 std).
+(a)~Achievable SE at $\rho{=}10$~dB: every scheme, including the idealized
+zero-feedback Hold, lies within $0.03\%$ of perfect CSI, because the rate
+depends on the subspace error only to second order. (b)~Effective goodput
+\eqref{eq:goodput} versus downlink payload $B_{\mathrm{dl}}$ at 30~km/h:
+curves are ordered by feedback bits, and the FSF--proposed gap opens as the
+payload shrinks; because the rate is saturated, the idealized zero-feedback
+Hold outperforms every realizable feedback scheme at the tight payload.}
+\label{fig:goodput}
+\end{figure}
+
+\subsection{Multi-user zero-forcing sum-rate}\label{sec:muzf}
+Section~\ref{sec:goodput} shows that at $\rho{=}10$~dB the single-user rate is
+only second-order sensitive to subspace error, so the idealized zero-feedback
+Hold matches perfect CSI to within $0.03\%$ and wins on overhead-aware
+goodput. What the residual link buys becomes visible in a
+multi-user downlink, where zero-forcing precoding is first-order sensitive to the
+CSI error on \emph{every} served subspace: a drifted or coarse estimate fails
+to hold the inter-user null, and the leaked interference cannot be removed by
+single-user beamforming.
+
+Figure~\ref{fig:muzf} evaluates a two-user downlink with independent channels
+and the same persistence $+$ Lloyd--Max $b{=}1$ link. For user $k$ with channel
+$\mathbf{H}_k$ and estimate $\hat{\mathbf{V}}_k$, the received signal is
+$\mathbf{y}_k=\sum_{j}\mathbf{H}_j\mathbf{x}_j+\mathbf{n}_k$. The BS projects
+each estimate onto the null space of the interfering estimate,
+$\mathbf{W}_k=\mathrm{orth}\!\big((\mathbf{I}_{N_t}-\hat{\mathbf{V}}_j
+\hat{\mathbf{V}}_j^{\mathsf{H}})\hat{\mathbf{V}}_k\big)$, so
+$\mathbf{W}_k^{\mathsf{H}}\hat{\mathbf{V}}_j=0$ and (with $N_t{=}32$,
+$r{=}4$) $\mathbf{W}_k$ keeps $r$ of the $28$ available columns. The residual
+leakage is charged as Gaussian noise, giving the per-user rate
+$R_k=\log_2\det(\mathbf{I}_{N_r}+\mathbf{M}_k)$ (the reported sum-rate is
+$\sum_k R_k$) with
+$\mathbf{M}_k=\frac{\rho}{r}\mathbf{A}_k^{\mathsf{H}}(\mathbf{I}_{N_r}
++\frac{\rho}{r}\sum_{j\neq k}\mathbf{B}_{kj})^{-1}\mathbf{A}_k$, where
+$\mathbf{A}_k=\mathbf{H}_k\mathbf{W}_k$ and $\mathbf{B}_{kj}=\mathbf{H}_k
+\mathbf{W}_j\mathbf{W}_j^{\mathsf{H}}\mathbf{H}_k^{\mathsf{H}}$; the INR is
+$\frac{\rho}{r}\sum_{j\neq k}\|\mathbf{H}_k\mathbf{W}_j\|_F^2$. The single-user
+maximum-ratio transmission (MRT)
+control stays within $0.01$~bps/Hz of perfect CSI for every scheme, so the
+ordering is genuinely multi-user. At $\rho{=}10$~dB the losses remain below
+$0.9\%$, consistent with the saturated rate. At $\rho{=}20$~dB the proposed
+link stays within $0.13\%$ of perfect-CSI sum-rate at $10$--$20$~km/h and
+$0.51\%$ at $30$~km/h, while Hold
+loses $0.6$--$2.9\%$ and 6~b/entry FSF loses $\approx2.1\%$
+(Fig.~\ref{fig:muzf}(a)). Hold's mean interference-to-noise ratio grows from
+$0.18$ to $1.6$ over $10$--$30$~km/h, against $0.003$--$0.15$ for the proposed
+link (Fig.~\ref{fig:muzf}(b)); at $10$~km/h
+the 6~b/entry FSF sum-rate even falls below Hold ($70.7$ versus
+$71.7$~bps/Hz). Only the residual report holds the null across the range.
+Charged against overhead, the proposed link's $1.7$~bps/Hz ($2.5\%$)
+advantage over Hold at $30$~km/h and $\rho{=}20$~dB exceeds its $0.2\%$
+goodput penalty at the $20$~MHz-class payload ($B_{\mathrm{dl}}{=}10^{5}$), a
+net $\approx2.3\%$ multi-user goodput gain. The link is justified
+in interference-limited multi-user operation even where single-user goodput
+does not separate the schemes. Scheduling, BS-side CSI error, and more than
+two users remain outside the present scope.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_multiuser_zf.pdf}
+\caption{Two-user zero-forcing sum-rate (5-seed mean $\pm$1 std) for the same
+persistence $+$ Lloyd--Max $b{=}1$ link as Fig.~\ref{fig:goodput}.
+(a)~Sum-rate loss relative to perfect CSI at $\rho{=}20$~dB: the proposed link
+stays within $0.51\%$, whereas Hold and 6~b/entry FSF lose up to $2.9\%$ and
+$2.1\%$; the single-user (MRT) control is within $0.01$~bps/Hz of perfect for
+every scheme, so the ordering is multi-user. (b)~Leaked inter-user
+interference (INR): Hold's drift raises it by an order of magnitude, whereas
+the residual link holds the null. Zero-forcing is first-order sensitive to the
+subspace error, unlike the saturated single-user rate.}
+\label{fig:muzf}
+\end{figure}
+
+\section{Discussion and Limitations}\label{sec:limits}
+\textbf{Scope of the comparison.} The rate--distortion claim concerns
+full-subspace feedback, i.e., quantizing and transmitting the full subspace
+in each slot. FSF is the direct comparator because it uses the same terminal
+information; zero-feedback predictors spend no uplink bits and accept
+uncorrected drift, a different operating point whose accuracy depends on
+speed (the proposed method beats the best zero-feedback baseline at
+30~km/h, and the 3~b/entry variant dominates the 2048-bit FSF point,
+Sec.~\ref{sec:rd}). At $\rho{=}10$~dB and $N_t{=}32$ the single-user rate is
+insensitive to the considered subspace errors, so the link is justified by
+NMSE and drift (Sec.~\ref{sec:goodput}) and, in interference-limited
+multi-user operation, by the inter-user null it protects
+(Sec.~\ref{sec:muzf}), not by single-user goodput.
+
+\textbf{UE-side CSI quality.} The UE is assumed to know
+$\mathbf{V}[t]$ exactly when forming $\bm{\tau}[t]$. Estimation noise would
+increase the residual and shift the rate--distortion curve. The bilateral
+mapping remains applicable, but its quantizer would operate on a different
+residual distribution. The reported absolute values should be read as
+optimistic. In practice, downlink pilot resources determine how accurately the UE
+estimates its subspace, and that accuracy trades against the feedback
+overhead. We do not evaluate noisy UE estimates here.
+
+\textbf{Geometry limits.} The gauge-consistent logarithm/exponential pair
+\eqref{eq:log}--\eqref{eq:exp} closes to machine precision for both the
+whole inter-slot step and residual step through 50~km/h
+(Sec.~\ref{sec:sensitivity}); map closure does not set the observed limit.
+At 50~km/h, the guard ($\delta{=}0.15$) fires in $5.8\%$ of slots and the
+full loop gives NMSE $1.0{\times}10^{-3}$ at $289$~bits/slot, still more
+accurate than the zero-feedback baselines but losing its rate advantage over
+6~b/entry FSF above $\approx 40$~km/h. Headline claims are
+restricted to 10--40~km/h; higher mobility would require multi-step
+prediction or a higher-order representation of geodesic flow.
+
+\textbf{Rate accounting.} Entropy coding is applied to the proposed scheme
+alone. Its residual index distribution is strongly concentrated near zero,
+which yields a $17$--$39\%$ saving. The near-uniform FSF distribution would
+gain only $\approx 1$--$2\%$ from the same coder. The fixed-length comparison
+avoids any dependence on entropy coding and still gives an $8\times$
+advantage; entropy-coded residual feedback ($203$--$219$~bits) versus
+fixed-length FSF ($1536$--$2048$~bits) gives $7.2$--$10\times$.
+
+\textbf{Future work.}
+(i)~\emph{Predictor design.} The persistence predictor outperforms AR(4),
+constant-velocity extrapolation, and the PatchTST transformer for the short,
+slowly-evolving geodesic sequences studied here. This observation does not rule
+out the benefits of learned forecasting. Manifold-aware predictors built on
+parallel transport may still help, especially on longer or less regular
+sequences.
+Promising scenarios for learned predictors include long-range temporal
+dependency, higher subspace rank, non-stationary mobility, and noisy UE subspace
+estimates. Because the architecture is predictor-agnostic, any
+predictor improvement directly shrinks the residual and cuts feedback
+overhead.
+(ii)~\emph{Quantization strategies.} The residual has an effective dimension of
+$30$--$45$ among $2N_tr{=}256$ real entries, near-zero intra-slot correlation
+(median $|r|{\approx}0.03$), and non-negligible temporal lag-1 correlation
+($0.27$--$0.55$). Spatial transform coding yields limited extra compression
+gain, whereas vector quantization over the low-dimensional active subspace and
+temporal residual-of-residual predictive coding may offer an additional
+$15$--$25\%$ bit reduction. This gain is incremental compared with the
+$7$--$10\times$ bit saving obtained by feeding Riemannian residuals instead of
+full subspaces.
+(iii)~\emph{Guard and re-synchronization.} The adaptive threshold rule
+\eqref{eq:adaptdelta} and rank-limited re-synchronization \eqref{eq:rankreport}
+replace the fixed threshold $\delta$ and the fixed 1536-bit payload with
+statistics-driven choices, at the cost of design parameters
+($W$, $r^{*}$, $b_\theta$, $b_u$) set once offline. Two extensions remain:
+escalating the report over multiple slots, and testing in closed loop whether
+a coarse rank-limited report can re-seed the BS history. The evaluation also
+needs noisy UE estimates, non-ideal RF front-ends, non-zero feedback latency,
+and more than two users.
+
+\FloatBarrier
+\section{Conclusion}\label{sec:conclusion}
+We studied predictive residual feedback for massive MIMO CSI on the
+Grassmann manifold. Both terminals share a predictor, and the UE quantizes
+the complete Riemannian residual over its measured dynamic range. With
+$203$--$219$~bits/slot, this method attains lower subspace NMSE than
+1536-bit full-subspace feedback, a $7.2\times$ load reduction across five
+channel realizations and three mobility levels. Against the 2048-bit FSF
+point, the 3-bit residual ($\approx 578$~bits) recovers the same ordering.
+Persistence outperforms the learned predictor, so these results do not rely on
+learned forecasting. A causal adaptive threshold holds the firing rate to
+$1.3$--$2.0\%$ across the extended speed sweep, against $0.00$--$5.85\%$ for the
+fixed threshold. The rank-limited re-synchronization study reduces a
+1536-bit report to $438$~bit at equal or lower NMSE, an idealized upper bound
+pending closed-loop evaluation.
+At $\rho{=}10$~dB, rate is only second-order sensitive to the measured subspace
+errors. At matched accuracy, residual feedback forfeits $5.8\%$ of
+perfect-CSI goodput at the tight-payload point, against $20.5\%$ for FSF; on
+this metric, however, idealized zero-feedback Hold remains better than every
+realizable feedback scheme. The evaluation assumes exact UE-side CSI and zero
+feedback delay. At high mobility, performance is limited by the drift-triggered
+guard rate; the main claim is restricted to 10--40~km/h and 50~km/h is a
+boundary case. The next steps are to relax the two ideal assumptions, test
+more than two users, and extend the speed range.
+
+\section*{Declaration}
+\textbf{Funding.} This work was supported in part by the 2025 Science and
+Technology Innovation Capability Enhancement Project of Guangdong University
+of Science and Technology under Grant No.~GKY-2025BSQDK-46, and in part by
+the National Natural Science Foundation of China under Grant No.~62101076.
+\textbf{Conflict of Interest.} The authors declare no known competing
+financial interests or personal relationships that could have influenced this
+work.
+\textbf{Data Availability.} The simulation data are available from the
+corresponding author on reasonable request.
+\textbf{Code Availability.} The source code is available from the
+corresponding author on reasonable request.
+\textbf{Author Contributions.} Qinmin~Wang and Zixin~Wang conceived the
+architecture and designed the experiments; Zhenzhen~Hu supervised the work
+and revised the manuscript; Peipei~Li and Fenggui~Pei contributed to the
+analysis and validation; all authors reviewed the final version.
+
+\FloatBarrier
+\begin{thebibliography}{33}
+
+
+\bibitem{marzetta2010}
+T.~L. Marzetta, ``Noncooperative cellular wireless with unlimited numbers
+of base station antennas,'' \emph{IEEE Trans. Wireless Commun.}, vol.~9,
+no.~11, pp.~3590--3600, Nov. 2010.
+
+\bibitem{saad2020vision}
+W.~Saad, M.~Bennis, and M.~Chen, ``A vision of 6G wireless systems:
+Applications, trends, technologies, and open research problems,''
+\emph{IEEE Netw.}, vol.~34, no.~3, pp.~134--142, May/Jun. 2020.
+
+\bibitem{love2008overview}
+D.~J. Love, R.~W. Heath, V.~K. N. Lau, D.~Gesbert, B.~D. Rao, and
+M.~Andrews, ``An overview of limited feedback in wireless communication
+systems,'' \emph{IEEE J. Sel. Areas Commun.}, vol.~26, no.~8,
+pp.~1341--1365, Oct. 2008.
+
+\bibitem{jindal2006mimo}
+N.~Jindal, ``MIMO broadcast channels with finite-rate feedback,''
+\emph{IEEE Trans. Inf. Theory}, vol.~52, no.~11, pp.~5045--5060, Nov. 2006.
+
+\bibitem{gao2015spatial}
+Z.~Gao, L.~Dai, Z.~Wang, and S.~Chen, ``Spatially common sparsity based
+adaptive channel estimation and feedback for FDD massive MIMO,''
+\emph{IEEE Trans. Signal Process.}, vol.~63, no.~23, pp.~6169--6183,
+Dec. 2015.
+
+\bibitem{rao2014distributed}
+X.~Rao and V.~K.~N. Lau, ``Distributed compressive CSIT estimation and
+feedback for FDD multi-user massive MIMO systems,'' \emph{IEEE Trans.
+Signal Process.}, vol.~62, no.~12, pp.~3261--3271, Jun. 2014.
+
+\bibitem{love2003grassmannian}
+D.~J. Love and R.~W. Heath, ``Grassmannian beamforming for multiple-input
+multiple-output wireless systems,'' \emph{IEEE Trans. Inf. Theory},
+vol.~49, no.~10, pp.~2735--2747, Oct. 2003.
+
+\bibitem{duelhallen2007}
+A.~Duel-Hallen, ``Fading channel prediction for mobile radio adaptive
+transmission systems,'' \emph{Proc. IEEE}, vol.~95, no.~12,
+pp.~2299--2313, Dec. 2007.
+
+\bibitem{baddour2005}
+K.~E. Baddour and N.~C. Beaulieu, ``Autoregressive modeling for fading
+channel simulation,'' \emph{IEEE Trans. Wireless Commun.}, vol.~4, no.~4,
+pp.~1650--1662, Jul. 2005.
+
+\bibitem{choi2014training}
+J.~Choi, D.~J. Love, and P.~Bidigare, ``Downlink training techniques for
+FDD massive MIMO systems: Open-loop and closed-loop training with memory,''
+\emph{IEEE J. Sel. Topics Signal Process.}, vol.~8, no.~5, pp.~802--814,
+Oct. 2014.
+
+\bibitem{kim2011frequent}
+T.~Kim, D.~J. Love, and B.~Clerckx, ``Does frequent low resolution feedback
+outperform infrequent high resolution feedback for multiple antenna
+beamforming systems?'' \emph{IEEE Trans. Signal Process.}, vol.~59, no.~4,
+pp.~1654--1669, Apr. 2011.
+
+\bibitem{inoue2011grassmannian}
+T.~Inoue and R.~W. Heath, Jr., ``Grassmannian predictive coding for limited
+feedback multiuser MIMO systems,'' in \emph{Proc. IEEE Int. Conf. Acoust.,
+Speech Signal Process. (ICASSP)}, Prague, Czech Republic, May 2011,
+pp.~3076--3079.
+
+\bibitem{nie2023patchtst}
+Y.~Nie, N.~H. Nguyen, P.~Sinthong, and J.~Kalagnanam, ``A time series is
+worth 64 words: Long-term forecasting with transformers,'' in \emph{Proc.
+Int. Conf. Learn. Represent. (ICLR)}, Kigali, Rwanda, May 2023.
+
+\bibitem{mondall2007quantization}
+B.~Mondal, S.~Dutta, and R.~W. Heath, Jr., ``Quantization on the Grassmann
+manifold,'' \emph{IEEE Trans. Signal Process.}, vol.~55, no.~8,
+pp.~4208--4216, Aug. 2007.
+
+\bibitem{auyeung2007rvq}
+C.~K. Au-Yeung and D.~J. Love, ``On the performance of random vector
+quantization limited feedback beamforming in a MISO system,'' \emph{IEEE
+Trans. Wireless Commun.}, vol.~6, no.~2, pp.~458--462, Feb. 2007.
+
+\bibitem{edelman1998}
+A.~Edelman, T.~A. Arias, and S.~T. Smith, ``The geometry of algorithms
+with orthogonality constraints,'' \emph{SIAM J. Matrix Anal. Appl.},
+vol.~20, no.~2, pp.~303--353, 1998.
+
+\bibitem{absil2008optimization}
+P.-A. Absil, R.~Mahony, and R.~Sepulchre, \emph{Optimization Algorithms on
+Matrix Manifolds}. Princeton, NJ, USA: Princeton Univ. Press, 2008.
+
+\bibitem{boumal2023manifolds}
+N.~Boumal, \emph{An Introduction to Optimization on Smooth Manifolds}.
+Cambridge, U.K.: Cambridge Univ. Press, 2023.
+
+\bibitem{yang1995past}
+B.~Yang, ``Projection approximation subspace tracking,'' \emph{IEEE Trans.
+Signal Process.}, vol.~43, no.~1, pp.~95--107, Jan. 1995.
+
+\bibitem{balzano2010grouse}
+L.~Balzano, R.~Nowak, and B.~Recht, ``Online identification and tracking of
+subspaces from highly incomplete information,'' in \emph{Proc. 48th Annu.
+Allerton Conf. Commun., Control, Comput. (Allerton)}, Monticello, IL, USA,
+Sep./Oct. 2010, pp.~704--711.
+
+\bibitem{wen2018csi}
+C.-K. Wen, W.-T. Shih, and S.~Jin, ``Deep learning for massive MIMO CSI
+feedback,'' \emph{IEEE Wireless Commun. Lett.}, vol.~7, no.~5,
+pp.~748--751, Oct. 2018.
+
+\bibitem{guo2020crnet}
+J.~Guo, C.-K. Wen, S.~Jin, and G.~Y. Li, ``Convolutional neural
+network-based multiple-rate compressive sensing for massive MIMO CSI
+feedback: Design, simulation, and analysis,'' \emph{IEEE Trans. Wireless
+Commun.}, vol.~19, no.~4, pp.~2827--2840, Apr. 2020.
+
+\bibitem{liu2019dualnet}
+Z.~Liu, L.~Zhang, and Z.~Ding, ``Exploiting bi-directional channel
+reciprocity in deep learning for low rate massive MIMO CSI feedback,''
+\emph{IEEE Wireless Commun. Lett.}, vol.~8, no.~3, pp.~889--892, Jun. 2019.
+
+\bibitem{wang2019timedomain}
+T.~Wang, C.-K. Wen, S.~Jin, and G.~Y. Li, ``Deep learning-based CSI
+feedback approach for time-varying massive MIMO channels,'' \emph{IEEE
+Wireless Commun. Lett.}, vol.~8, no.~2, pp.~416--419, Apr. 2019.
+
+\bibitem{love2005unitary}
+D.~J. Love and R.~W. Heath, ``Limited feedback unitary precoding for
+orthogonal space-time block codes,'' \emph{IEEE Trans. Signal Process.},
+vol.~53, no.~8, pp.~3312--3322, Aug. 2005.
+
+\bibitem{love2005multiplexing}
+D.~J. Love and R.~W. Heath, Jr., ``Limited feedback unitary precoding for
+spatial multiplexing systems,'' \emph{IEEE Trans. Inf. Theory}, vol.~51,
+no.~8, pp.~2967--2976, Aug. 2005.
+
+\bibitem{hochwald2000differential}
+B.~M. Hochwald and W.~Sweldens, ``Differential unitary space-time
+modulation,'' \emph{IEEE Trans. Commun.}, vol.~48, no.~12,
+pp.~2041--2052, Dec. 2000.
+
+\bibitem{ts38214}
+3GPP, ``NR; Physical layer procedures for data,'' 3GPP Technical
+Specification TS~38.214, Release~16, 2020.
+
+\bibitem{tr38901}
+3GPP, ``Study on channel model for frequencies from 0.5 to 100 GHz,''
+3rd Generation Partnership Project, TR~38.901, v16.1.0, Nov. 2020.
+
+\bibitem{lloyd1982}
+S.~P. Lloyd, ``Least squares quantization in PCM,'' \emph{IEEE Trans.
+Inf. Theory}, vol.~28, no.~2, pp.~129--137, Mar. 1982.
+
+\bibitem{gersho1992vq}
+A.~Gersho and R.~M. Gray, \emph{Vector Quantization and Signal
+Compression}. Boston, MA, USA: Kluwer Academic Publishers, 1992.
+
+\bibitem{witten1987arithmetic}
+I.~H. Witten, R.~M. Neal, and J.~G. Cleary, ``Arithmetic coding for data
+compression,'' \emph{Commun. ACM}, vol.~30, no.~6, pp.~520--540, Jun. 1987.
+
+\bibitem{cover2006elements}
+T.~M. Cover and J.~A. Thomas, \emph{Elements of Information Theory}, 2nd~ed.
+Hoboken, NJ, USA: Wiley, 2006.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,3775 @@
+{
+  "config": {
+    "N_t": 32,
+    "N_r": 4,
+    "r": 4,
+    "n_rays": 8,
+    "velocity_kmh": 10.0,
+    "carrier_freq_GHz": 3.5,
+    "sample_interval_s": 0.001,
+    "n_slots_train": 4000,
+    "n_slots_test": 1000,
+    "seq_len": 20,
+    "pred_len": 1,
+    "patch_len": 4,
+    "stride": 4,
+    "d_model": 64,
+    "n_heads": 4,
+    "n_layers": 2,
+    "d_ff": 128,
+    "dropout": 0.1,
+    "epochs": 30,
+    "batch_size": 64,
+    "lr": 0.0001,
+    "predictor": "persistence",
+    "n_bits_per_entry": 4,
+    "n_bits_resync": 6,
+    "drift_threshold": 0.15,
+    "snr_db": 10.0,
+    "seed": 42
+  },
+  "predictor": "persistence",
+  "seeds": [
+    42,
+    123,
+    2024,
+    7,
+    99
+  ],
+  "velocities_kmh": [
+    10.0,
+    20.0,
+    30.0
+  ],
+  "aggregate": {
+    "10.0": {
+      "velocity_kmh": 10.0,
+      "resync_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "residual_scale": {
+        "mean": 0.0009376848948600252,
+        "std": 0.00027385127788645373,
+        "n": 5
+      },
+      "hold": {
+        "method": "Baseline: No Extrapolation (Hold)",
+        "nmse": {
+          "mean": 0.00015028882896352456,
+          "std": 6.8369173462175e-05,
+          "n": 5
+        },
+        "avg_feedback_bits": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        },
+        "avg_spectral_efficiency_bps_hz": {
+          "mean": 25.44310817692153,
+          "std": 3.136145156723293,
+          "n": 5
+        },
+        "avg_chordal_distance": {
+          "mean": 0.023786700627354176,
+          "std": 0.006176216666092053,
+          "n": 5
+        }
+      },
+      "kalman": {
+        "method": "Baseline: Manifold Kalman Filter",
+        "nmse": {
+          "mean": 4.701158186447446e-05,
+          "std": 2.0756412876475283e-05,
+          "n": 5
+        },
+        "avg_feedback_bits": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        },
+        "avg_spectral_efficiency_bps_hz": {
+          "mean": 25.44367245677204,
+          "std": 3.136384810740203,
+          "n": 5
+        },
+        "avg_chordal_distance": {
+          "mean": 0.013035169694146012,
+          "std": 0.0030628915986916127,
+          "n": 5
+        }
+      },
+      "full_feedback": [
+        {
+          "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+          "nmse": {
+            "mean": 0.3644313433391049,
+            "std": 0.12299683563723542,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 512.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 24.92096124935993,
+            "std": 3.526563263626151,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 1.191998207085772,
+            "std": 0.20407198001726168,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+          "nmse": {
+            "mean": 0.06851557485751096,
+            "std": 0.014492945138802804,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 768.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.43397987949975,
+            "std": 3.1751545365915037,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.5208497475556421,
+            "std": 0.05504548878637946,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+          "nmse": {
+            "mean": 0.0145732869886194,
+            "std": 0.002919147835876348,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1024.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.44417381115256,
+            "std": 3.136678178473258,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.24034858125406777,
+            "std": 0.023971388000956752,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+          "nmse": {
+            "mean": 0.0033936205851317278,
+            "std": 0.0006712669658738866,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1280.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.444060705008837,
+            "std": 3.1362245246460208,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.11600017709240806,
+            "std": 0.011435876403775826,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+          "nmse": {
+            "mean": 0.0008192980248110319,
+            "std": 0.00016101780027429752,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1536.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.443586396231318,
+            "std": 3.136208713150455,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.05699866402249354,
+            "std": 0.005584341704566155,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+          "nmse": {
+            "mean": 5.000694018170163e-05,
+            "std": 9.929623806335078e-06,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 2048.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.443488482392027,
+            "std": 3.136893657807824,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.014080576165094397,
+            "std": 0.0013927401204440778,
+            "n": 5
+          }
+        }
+      ],
+      "proposed_uniform": [
+        {
+          "method": "Proposed uniform (1 bits/entry)",
+          "nmse": {
+            "mean": 4.235807155878174e-05,
+            "std": 2.6983541697882174e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 256.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.44953847628389,
+            "std": 3.1313686342279206,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.01239197732696631,
+            "std": 0.0036813948546907858,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed uniform (2 bits/entry)",
+          "nmse": {
+            "mean": 5.900688879037275e-06,
+            "std": 4.334837123697399e-06,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 512.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.44978266479341,
+            "std": 3.131435417040363,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.0035552845017254838,
+            "std": 0.001052663456833141,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed uniform (3 bits/entry)",
+          "nmse": {
+            "mean": 3.659649757605953e-06,
+            "std": 3.385533005500069e-06,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 768.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.44979918618258,
+            "std": 3.131438581984206,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.001623728451767486,
+            "std": 0.0006696787030423119,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed uniform (4 bits/entry)",
+          "nmse": {
+            "mean": 3.3599711295558287e-06,
+            "std": 3.249763998058047e-06,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1024.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.449801043788995,
+            "std": 3.131438806610031,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.0009882623517048594,
+            "std": 0.00053521766211656,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        }
+      ],
+      "proposed_lloydmax": [
+        {
+          "method": "Proposed LM+entropy (1 bits/entry)",
+          "nmse": {
+            "mean": 6.608867425850214e-06,
+            "std": 5.3736209396522945e-06,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 204.82194338143358,
+            "std": 68.93204563562261,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 256.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 204.82194338143358,
+            "std": 68.93204563562261,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.449797699180618,
+            "std": 3.131436948586556,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.0031780528000528536,
+            "std": 0.0007856227232427089,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed LM+entropy (2 bits/entry)",
+          "nmse": {
+            "mean": 2.4748616646753577e-06,
+            "std": 1.5856804766411307e-06,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 313.4700610798742,
+            "std": 87.07789743358829,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 512.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 313.4700610798742,
+            "std": 87.07789743358829,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.44979804920972,
+            "std": 3.1314370389634347,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.002270747453548459,
+            "std": 0.0009651082989922417,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed LM+entropy (3 bits/entry)",
+          "nmse": {
+            "mean": 8.108828301305272e-07,
+            "std": 5.742076203130142e-07,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 539.0205326126879,
+            "std": 55.32461876462809,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 768.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 539.0205326126879,
+            "std": 55.32461876462809,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.449797512499103,
+            "std": 3.1314368361345473,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.0012430291110932165,
+            "std": 0.0004905485780759227,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed LM+entropy (4 bits/entry)",
+          "nmse": {
+            "mean": 2.5523845472763794e-07,
+            "std": 1.8909679085111665e-07,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 782.043419581649,
+            "std": 67.33532708403173,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 1024.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 782.043419581649,
+            "std": 67.33532708403173,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.449797098897015,
+            "std": 3.131436545233693,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.0006656035238942028,
+            "std": 0.0002450071956406241,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        }
+      ],
+      "n_proposed_wins": {
+        "mean": 6.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "wins_per_seed": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "20.0": {
+      "velocity_kmh": 20.0,
+      "resync_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "residual_scale": {
+        "mean": 0.003991596797799582,
+        "std": 0.0015789476794358045,
+        "n": 5
+      },
+      "hold": {
+        "method": "Baseline: No Extrapolation (Hold)",
+        "nmse": {
+          "mean": 0.0005946787731033242,
+          "std": 0.0002768195337921177,
+          "n": 5
+        },
+        "avg_feedback_bits": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        },
+        "avg_spectral_efficiency_bps_hz": {
+          "mean": 25.44743225430335,
+          "std": 3.141245295901112,
+          "n": 5
+        },
+        "avg_chordal_distance": {
+          "mean": 0.04726152036339049,
+          "std": 0.012594563194662652,
+          "n": 5
+        }
+      },
+      "kalman": {
+        "method": "Baseline: Manifold Kalman Filter",
+        "nmse": {
+          "mean": 0.00039763039952299883,
+          "std": 0.0001611795599283265,
+          "n": 5
+        },
+        "avg_feedback_bits": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        },
+        "avg_spectral_efficiency_bps_hz": {
+          "mean": 25.44851206227316,
+          "std": 3.1417831368274185,
+          "n": 5
+        },
+        "avg_chordal_distance": {
+          "mean": 0.038630040216807326,
+          "std": 0.008895998912969133,
+          "n": 5
+        }
+      },
+      "full_feedback": [
+        {
+          "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+          "nmse": {
+            "mean": 0.37092987102490316,
+            "std": 0.13100266241027742,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 512.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 24.958415203892237,
+            "std": 3.552949201882022,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 1.2014279483635275,
+            "std": 0.21462164779868864,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+          "nmse": {
+            "mean": 0.06959759377920971,
+            "std": 0.015764448923271644,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 768.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.44412524242298,
+            "std": 3.1745891433076436,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.5245869615257537,
+            "std": 0.059243434489356026,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+          "nmse": {
+            "mean": 0.014769421362899165,
+            "std": 0.0030740845335824113,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1024.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.44939763962623,
+            "std": 3.1443806898670292,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.24188540397754882,
+            "std": 0.025094748021402737,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+          "nmse": {
+            "mean": 0.0034355964857238747,
+            "std": 0.0007100276051386728,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1280.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.450438382391095,
+            "std": 3.142022139080389,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.11667172311685159,
+            "std": 0.01202083138268949,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+          "nmse": {
+            "mean": 0.0008305295358782083,
+            "std": 0.00017165192506759578,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1536.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.450921952651022,
+            "std": 3.1428434828517875,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.05736449411217552,
+            "std": 0.005907860344736341,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+          "nmse": {
+            "mean": 5.076371542677851e-05,
+            "std": 1.0543399376059376e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 2048.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.450567549644756,
+            "std": 3.1426487028701637,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.014182163359980252,
+            "std": 0.0014677747318962552,
+            "n": 5
+          }
+        }
+      ],
+      "proposed_uniform": [
+        {
+          "method": "Proposed uniform (1 bits/entry)",
+          "nmse": {
+            "mean": 0.0007883428330013594,
+            "std": 0.0006994222969263968,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 256.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.442847166025988,
+            "std": 3.1414511952506614,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.052667018279922796,
+            "std": 0.021559508523670303,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed uniform (2 bits/entry)",
+          "nmse": {
+            "mean": 6.600336287807705e-05,
+            "std": 5.0357064537036345e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 512.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.447605510914578,
+            "std": 3.1429777972380455,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.014588069611870019,
+            "std": 0.005548601032955193,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed uniform (3 bits/entry)",
+          "nmse": {
+            "mean": 2.038904162343754e-05,
+            "std": 1.4914615798817076e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 768.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.447949058705223,
+            "std": 3.143071014092712,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.0061433304717603224,
+            "std": 0.0024547993305663596,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed uniform (4 bits/entry)",
+          "nmse": {
+            "mean": 1.4724132265187531e-05,
+            "std": 1.1803067140310869e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1024.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.447984534264886,
+            "std": 3.1430785506736925,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.0034718589519583997,
+            "std": 0.0016389098517085145,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        }
+      ],
+      "proposed_lloydmax": [
+        {
+          "method": "Proposed LM+entropy (1 bits/entry)",
+          "nmse": {
+            "mean": 6.097056569055281e-05,
+            "std": 3.880360236515702e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 209.46446599173368,
+            "std": 62.92060905529342,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 256.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 209.46446599173368,
+            "std": 62.92060905529342,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.44796403069591,
+            "std": 3.1430642998102454,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.012176664273407184,
+            "std": 0.0028481032935896034,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed LM+entropy (2 bits/entry)",
+          "nmse": {
+            "mean": 2.7874135471410075e-05,
+            "std": 1.907221664899785e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 357.6089706882768,
+            "std": 55.840907517389724,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 512.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 357.6089706882768,
+            "std": 55.840907517389724,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.447961605147828,
+            "std": 3.1430619009919343,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.008044862323872266,
+            "std": 0.0032652504083471165,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed LM+entropy (3 bits/entry)",
+          "nmse": {
+            "mean": 7.812375279194351e-06,
+            "std": 5.612918307371996e-06,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 565.9887909594363,
+            "std": 30.69333623284963,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 768.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 565.9887909594363,
+            "std": 30.69333623284963,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.447954363344408,
+            "std": 3.143059336917982,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.004496909434901294,
+            "std": 0.0014983171970101706,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed LM+entropy (4 bits/entry)",
+          "nmse": {
+            "mean": 2.2208984600390475e-06,
+            "std": 1.537010884888645e-06,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 807.5858598258867,
+            "std": 39.76276951531057,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 1024.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 807.5858598258867,
+            "std": 39.76276951531057,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.447951350476604,
+            "std": 3.1430586850071336,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.0024033658878326583,
+            "std": 0.0008371917382543106,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          }
+        }
+      ],
+      "n_proposed_wins": {
+        "mean": 6.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "wins_per_seed": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "30.0": {
+      "velocity_kmh": 30.0,
+      "resync_rate": {
+        "mean": 0.0014300306435137897,
+        "std": 0.0031976457288046024,
+        "n": 5
+      },
+      "residual_scale": {
+        "mean": 0.008309220642647327,
+        "std": 0.0020603259164693774,
+        "n": 5
+      },
+      "hold": {
+        "method": "Baseline: No Extrapolation (Hold)",
+        "nmse": {
+          "mean": 0.00133585936017979,
+          "std": 0.0006233365723250698,
+          "n": 5
+        },
+        "avg_feedback_bits": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        },
+        "avg_spectral_efficiency_bps_hz": {
+          "mean": 25.444978071116005,
+          "std": 3.1436800909888603,
+          "n": 5
+        },
+        "avg_chordal_distance": {
+          "mean": 0.07081717714190179,
+          "std": 0.018930901598942042,
+          "n": 5
+        }
+      },
+      "kalman": {
+        "method": "Baseline: Manifold Kalman Filter",
+        "nmse": {
+          "mean": 0.0011900337832303205,
+          "std": 0.0004907643416596599,
+          "n": 5
+        },
+        "avg_feedback_bits": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 5
+        },
+        "avg_spectral_efficiency_bps_hz": {
+          "mean": 25.445782489306538,
+          "std": 3.1442147237864573,
+          "n": 5
+        },
+        "avg_chordal_distance": {
+          "mean": 0.06695065652029013,
+          "std": 0.015900492484624898,
+          "n": 5
+        }
+      },
+      "full_feedback": [
+        {
+          "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+          "nmse": {
+            "mean": 0.3618603862461498,
+            "std": 0.11706248267567954,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 512.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 24.91601764919472,
+            "std": 3.5293463388069113,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 1.1889165782177782,
+            "std": 0.1947484789118633,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+          "nmse": {
+            "mean": 0.06867230480410469,
+            "std": 0.013902459680629996,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 768.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.440253758627293,
+            "std": 3.180174974135214,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.5216255594689037,
+            "std": 0.052802080708210464,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+          "nmse": {
+            "mean": 0.014569936252382934,
+            "std": 0.002734300087087537,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1024.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.450907615748324,
+            "std": 3.1472352065234084,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.24043739424112642,
+            "std": 0.02252015871414724,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+          "nmse": {
+            "mean": 0.0033894955700206177,
+            "std": 0.0006284470519474607,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1280.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.45328784673171,
+            "std": 3.145709339307,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.11598260581632147,
+            "std": 0.010734953254780414,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+          "nmse": {
+            "mean": 0.0008181293934353734,
+            "std": 0.0001529669731383626,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1536.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.45143547136947,
+            "std": 3.147074337993773,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.05697799127698826,
+            "std": 0.005316663295714377,
+            "n": 5
+          }
+        },
+        {
+          "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+          "nmse": {
+            "mean": 5.006759428706751e-05,
+            "std": 9.292886786922131e-06,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 2048.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.45244391240243,
+            "std": 3.14670080238401,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.014096052264426312,
+            "std": 0.001306175182539599,
+            "n": 5
+          }
+        }
+      ],
+      "proposed_uniform": [
+        {
+          "method": "Proposed uniform (1 bits/entry)",
+          "nmse": {
+            "mean": 0.0030307655144123343,
+            "std": 0.001395023607170834,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 257.8304392236977,
+            "std": 4.092986532869882,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.424072723749248,
+            "std": 3.139273538107472,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.10775363380922573,
+            "std": 0.024778818170835586,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0014300306435137897,
+            "std": 0.0031976457288046024,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed uniform (2 bits/entry)",
+          "nmse": {
+            "mean": 0.00023185466742785512,
+            "std": 8.955012846082308e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 513.4643513789581,
+            "std": 3.274389226295916,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.442876843261924,
+            "std": 3.1456844851640824,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.02935090850116499,
+            "std": 0.005718744347435558,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0014300306435137897,
+            "std": 0.0031976457288046024,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed uniform (3 bits/entry)",
+          "nmse": {
+            "mean": 5.813587686274609e-05,
+            "std": 3.3105961820085764e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 769.0982635342186,
+            "std": 2.4557919197219245,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.444147738732656,
+            "std": 3.146031294418799,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.012350985762940973,
+            "std": 0.003275494625453443,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0014300306435137897,
+            "std": 0.0031976457288046024,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed uniform (4 bits/entry)",
+          "nmse": {
+            "mean": 3.50526243800849e-05,
+            "std": 2.5713497149106058e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 1024.7321756894792,
+            "std": 1.6371946131479835,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.444295008829684,
+            "std": 3.1460662902517105,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.006821271619718103,
+            "std": 0.0024449992319158687,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0014300306435137897,
+            "std": 0.0031976457288046024,
+            "n": 5
+          }
+        }
+      ],
+      "proposed_lloydmax": [
+        {
+          "method": "Proposed LM+entropy (1 bits/entry)",
+          "nmse": {
+            "mean": 0.00022831221502176598,
+            "std": 0.00010703698710557889,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 212.2224025612871,
+            "std": 63.290340090720484,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 257.8304392236977,
+            "std": 4.092986532869882,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 212.2224025612871,
+            "std": 63.290340090720484,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.444269849086822,
+            "std": 3.1460266401196697,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.026312219522524133,
+            "std": 0.005440441282160013,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0014300306435137897,
+            "std": 0.0031976457288046024,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed LM+entropy (2 bits/entry)",
+          "nmse": {
+            "mean": 9.945580406687644e-05,
+            "std": 6.217123700304546e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 393.69941523469316,
+            "std": 26.399813615235477,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 513.4643513789581,
+            "std": 3.274389226295916,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 393.69941523469316,
+            "std": 26.399813615235477,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.44423715026593,
+            "std": 3.146013593432985,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.01612346401232955,
+            "std": 0.004872901922812058,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0014300306435137897,
+            "std": 0.0031976457288046024,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed LM+entropy (3 bits/entry)",
+          "nmse": {
+            "mean": 2.9204330482862e-05,
+            "std": 1.749559539210945e-05,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 577.5731546836032,
+            "std": 31.574820678656632,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 769.0982635342186,
+            "std": 2.4557919197219245,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 577.5731546836032,
+            "std": 31.574820678656632,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.444218823187985,
+            "std": 3.1460053253462115,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.00952198284734,
+            "std": 0.002738021170691955,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0014300306435137897,
+            "std": 0.0031976457288046024,
+            "n": 5
+          }
+        },
+        {
+          "method": "Proposed LM+entropy (4 bits/entry)",
+          "nmse": {
+            "mean": 9.266732410881786e-06,
+            "std": 6.866340234657901e-06,
+            "n": 5
+          },
+          "avg_feedback_bits": {
+            "mean": 824.3444932075432,
+            "std": 30.420663694371342,
+            "n": 5
+          },
+          "avg_feedback_bits_fixed": {
+            "mean": 1024.7321756894792,
+            "std": 1.6371946131479835,
+            "n": 5
+          },
+          "avg_feedback_bits_entropy": {
+            "mean": 824.3444932075432,
+            "std": 30.420663694371342,
+            "n": 5
+          },
+          "avg_spectral_efficiency_bps_hz": {
+            "mean": 25.444202870859456,
+            "std": 3.145999036569585,
+            "n": 5
+          },
+          "avg_chordal_distance": {
+            "mean": 0.005049126534193936,
+            "std": 0.0015816168868887006,
+            "n": 5
+          },
+          "resync_rate": {
+            "mean": 0.0014300306435137897,
+            "std": 0.0031976457288046024,
+            "n": 5
+          }
+        }
+      ],
+      "n_proposed_wins": {
+        "mean": 6.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "wins_per_seed": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "raw_per_seed": [
+    {
+      "10.0": {
+        "velocity_kmh": 10.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.3716876989335962,
+          "residual_scale": 0.0009601528467265917,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.33402178475268834,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 29.122374922782846,
+            "avg_chordal_distance": 1.1546555986225102
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.06181366074965156,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 29.735704231318497,
+            "avg_chordal_distance": 0.49695699623563167
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.013160129663984103,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 29.728650187850405,
+            "avg_chordal_distance": 0.22931004619630307
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.0030800080464370464,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 29.728312122801345,
+            "avg_chordal_distance": 0.11094076191607774
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0007437594415938314,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 29.72861824640792,
+            "avg_chordal_distance": 0.05451474925878865
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 4.521005865950033e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 29.729663624549445,
+            "avg_chordal_distance": 0.013440655259159436
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 4.1855621410306375e-05,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 29.730046309642102,
+            "avg_chordal_distance": 0.012523265319176044,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 7.867978314452274e-06,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 29.730283345023732,
+            "avg_chordal_distance": 0.0036440692583545762,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 5.909346296794865e-06,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 29.73029817701414,
+            "avg_chordal_distance": 0.0018237898386575815,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 5.63797348329834e-06,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 29.730299670459576,
+            "avg_chordal_distance": 0.0012176774472964457,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 9.35766242448861e-06,
+            "avg_feedback_bits": 255.96357034081996,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 255.96357034081996,
+            "avg_spectral_efficiency_bps_hz": 29.730295730166734,
+            "avg_chordal_distance": 0.0036627142943137948,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.9998362506321709,
+            "entropy_bits_per_imag_symbol": 0.9998791426554849
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 3.2566938689521157e-06,
+            "avg_feedback_bits": 262.9229615714506,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 262.9229615714506,
+            "avg_spectral_efficiency_bps_hz": 29.730296251689595,
+            "avg_chordal_distance": 0.003203956969312048,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.0278481283641898,
+            "entropy_bits_per_imag_symbol": 1.026237508912768
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 1.2302857259447387e-06,
+            "avg_feedback_bits": 559.3342395462715,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 559.3342395462715,
+            "avg_spectral_efficiency_bps_hz": 29.730295676500056,
+            "avg_chordal_distance": 0.0014221799943823716,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.18571193212411,
+            "entropy_bits_per_imag_symbol": 2.1840868143311365
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 4.1077623496251056e-07,
+            "avg_feedback_bits": 801.8382357544926,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 801.8382357544926,
+            "avg_spectral_efficiency_bps_hz": 29.73029491690994,
+            "avg_chordal_distance": 0.0007804580202234532,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.1333309450985567,
+            "entropy_bits_per_imag_symbol": 3.131030271733416
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.00019669670739882845,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 29.7286804626259,
+          "avg_chordal_distance": 0.02804282125029194
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 5.978810407874299e-05,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 29.72946089102927,
+          "avg_chordal_distance": 0.014968550113837653
+        },
+        "n_proposed_wins": 6
+      },
+      "20.0": {
+        "velocity_kmh": 20.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.3689756947768677,
+          "residual_scale": 0.004003799754838638,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.3298727671969683,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 29.139619770329517,
+            "avg_chordal_distance": 1.147405411726067
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.0605275689735778,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 29.717693374551153,
+            "avg_chordal_distance": 0.49170413778304617
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.013026197654326417,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 29.732684185739668,
+            "avg_chordal_distance": 0.2281387529542219
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.0030191848390085587,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 29.731333638804006,
+            "avg_chordal_distance": 0.10983542887484331
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0007318498404693563,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 29.733411348401155,
+            "avg_chordal_distance": 0.05407763255863606
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 4.4717459955989067e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 29.732647329418423,
+            "avg_chordal_distance": 0.013367296939207848
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 0.0006679566195072388,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 29.723443533072146,
+            "avg_chordal_distance": 0.05153817664461103,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 6.689539219263164e-05,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 29.727598593722835,
+            "avg_chordal_distance": 0.014340821975738913,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 3.1878542261130234e-05,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 29.727866146909598,
+            "avg_chordal_distance": 0.006685635102957146,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 2.7116537665539257e-05,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 29.72789522063509,
+            "avg_chordal_distance": 0.00414974584594605,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 7.993392659012271e-05,
+            "avg_feedback_bits": 255.97805021610927,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 255.97805021610927,
+            "avg_spectral_efficiency_bps_hz": 29.727860567904163,
+            "avg_chordal_distance": 0.013925084786127076,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.9999431965786334,
+            "entropy_bits_per_imag_symbol": 0.9998853207347203
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 4.506754967744584e-05,
+            "avg_feedback_bits": 369.60154317316227,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 369.60154317316227,
+            "avg_spectral_efficiency_bps_hz": 29.72785635694593,
+            "avg_chordal_distance": 0.00955779149521697,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.4448168632688692,
+            "entropy_bits_per_imag_symbol": 1.442695192771461
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 1.0749596617090514e-05,
+            "avg_feedback_bits": 568.7376273794382,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 568.7376273794382,
+            "avg_spectral_efficiency_bps_hz": 29.72784986503159,
+            "avg_chordal_distance": 0.0053783602620722315,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.2232225978761844,
+            "entropy_bits_per_imag_symbol": 2.2200401160256766
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 3.2076163775082088e-06,
+            "avg_feedback_bits": 813.1567173459717,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 813.1567173459717,
+            "avg_spectral_efficiency_bps_hz": 29.727848200449177,
+            "avg_chordal_distance": 0.002867449250597726,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.177462011013735,
+            "entropy_bits_per_imag_symbol": 3.175324843251669
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.0007864121040649436,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 29.728046360835158,
+          "avg_chordal_distance": 0.05607237514902086
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 0.0005044762040832659,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 29.72965690891075,
+          "avg_chordal_distance": 0.044606131697244186
+        },
+        "n_proposed_wins": 6
+      },
+      "30.0": {
+        "velocity_kmh": 30.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.3686671817178775,
+          "residual_scale": 0.00941492024995815,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.3291083476699924,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 29.137284449109124,
+            "avg_chordal_distance": 1.146234213476851
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.06082232020396229,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 29.721617737503927,
+            "avg_chordal_distance": 0.49296369127704
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.01300039151048995,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 29.7319545356398,
+            "avg_chordal_distance": 0.2279192792669148
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.003026878686813131,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 29.734713721688358,
+            "avg_chordal_distance": 0.10998242633721046
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0007290812704505778,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 29.734821086387797,
+            "avg_chordal_distance": 0.05397675809264187
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 4.4846305387452194e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 29.734732937749726,
+            "avg_chordal_distance": 0.013386879813197772
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 0.003667987844351372,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 29.699842316085288,
+            "avg_chordal_distance": 0.12110029195580674,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 0.00028975860377120224,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 29.723051777100444,
+            "avg_chordal_distance": 0.03285035081687141,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 8.999222640023285e-05,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 29.72457564388903,
+            "avg_chordal_distance": 0.01467862131245512,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 6.345986891362703e-05,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 29.724747586322543,
+            "avg_chordal_distance": 0.008756621683141475,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 0.00031905824460131023,
+            "avg_feedback_bits": 255.99974815249982,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 255.99974815249982,
+            "avg_spectral_efficiency_bps_hz": 29.724638223909523,
+            "avg_chordal_distance": 0.03071719055332632,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.9999991503557506,
+            "entropy_bits_per_imag_symbol": 0.9999988820856544
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 0.00015260312078948208,
+            "avg_feedback_bits": 384.355733951556,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 384.355733951556,
+            "avg_spectral_efficiency_bps_hz": 29.724607979452944,
+            "avg_chordal_distance": 0.020142487932958992,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.5007963290553854,
+            "entropy_bits_per_imag_symbol": 1.5019828424411454
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 4.034078640254434e-05,
+            "avg_feedback_bits": 574.5169555070356,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 574.5169555070356,
+            "avg_spectral_efficiency_bps_hz": 29.724588300056062,
+            "avg_chordal_distance": 0.011607183525421536,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.2429282609199532,
+            "entropy_bits_per_imag_symbol": 2.2454854539787634
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 1.1678398949373958e-05,
+            "avg_feedback_bits": 820.5882480213274,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 820.5882480213274,
+            "avg_spectral_efficiency_bps_hz": 29.724567759872702,
+            "avg_chordal_distance": 0.006151787976362078,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.2044764838431377,
+            "entropy_bits_per_imag_symbol": 3.2063692038234826
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.0017630894545544434,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 29.724573217585927,
+          "avg_chordal_distance": 0.08395635961488004
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 0.0015233809021343938,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 29.725946566303474,
+          "avg_chordal_distance": 0.07771853160566221
+        },
+        "n_proposed_wins": 6
+      }
+    },
+    {
+      "10.0": {
+        "velocity_kmh": 10.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.3653016626090841,
+          "residual_scale": 0.0008095274571545989,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.26963261669048333,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 23.16954015198826,
+            "avg_chordal_distance": 1.0373412020456068
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.06011668003313071,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 24.16351189003041,
+            "avg_chordal_distance": 0.4900476959390149
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.012727402412511623,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 24.15752277646726,
+            "avg_chordal_distance": 0.22551548971836713
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.0029734711445216005,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 24.160029104043623,
+            "avg_chordal_distance": 0.10900549436106645
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0007190834887059825,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 24.16043549039097,
+            "avg_chordal_distance": 0.053603599903184314
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 4.379384129761271e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 24.159854763035383,
+            "avg_chordal_distance": 0.013228720362892785
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 2.921158752795262e-05,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 24.1632603772313,
+            "avg_chordal_distance": 0.010809167777712538,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 2.307232046360184e-06,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 24.163430710661398,
+            "avg_chordal_distance": 0.0030370811187905087,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 2.981722914806563e-07,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 24.163444945145525,
+            "avg_chordal_distance": 0.001091197235528873,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 5.998024209240383e-08,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 24.163446787766492,
+            "avg_chordal_distance": 0.000488118495920144,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 1.8122788135591247e-06,
+            "avg_feedback_bits": 130.5253440645467,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 130.5253440645467,
+            "avg_spectral_efficiency_bps_hz": 24.163446661830836,
+            "avg_chordal_distance": 0.0026873490065908658,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.5103619973514364,
+            "entropy_bits_per_imag_symbol": 0.5093672531528345
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 4.588719213017498e-07,
+            "avg_feedback_bits": 393.25293454488303,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 393.25293454488303,
+            "avg_spectral_efficiency_bps_hz": 24.163447236438333,
+            "avg_chordal_distance": 0.0013506003496444147,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.535997516914933,
+            "entropy_bits_per_imag_symbol": 1.536291034216966
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 1.2998111349802948e-07,
+            "avg_feedback_bits": 600.17528841512,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 600.17528841512,
+            "avg_spectral_efficiency_bps_hz": 24.163446904383214,
+            "avg_chordal_distance": 0.0007189962857001128,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.3448984167036593,
+            "entropy_bits_per_imag_symbol": 2.343971024039466
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 3.47745168344779e-08,
+            "avg_feedback_bits": 867.7463395125076,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 867.7463395125076,
+            "avg_spectral_efficiency_bps_hz": 24.163446849689706,
+            "avg_chordal_distance": 0.00037099725209308276,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.389568750498919,
+            "entropy_bits_per_imag_symbol": 3.3896995269425467
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.00010140271611101471,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 24.15959577790355,
+          "avg_chordal_distance": 0.020118649577707214
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 3.339019871352239e-05,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 24.159945645788934,
+          "avg_chordal_distance": 0.011533131432881013
+        },
+        "n_proposed_wins": 6
+      },
+      "20.0": {
+        "velocity_kmh": 20.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.37159225572323695,
+          "residual_scale": 0.00324360903114217,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.27531239391561063,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 23.238891360053348,
+            "avg_chordal_distance": 1.0483323586250906
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.0621110174264149,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 24.1868966148942,
+            "avg_chordal_distance": 0.49813293121859886
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.013187447999365626,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 24.19322828333119,
+            "avg_chordal_distance": 0.22956195264900595
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.003084259285567417,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 24.19554297317605,
+            "avg_chordal_distance": 0.1110161715196904
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0007425705132724133,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 24.196073940391056,
+            "avg_chordal_distance": 0.054471738390169465
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 4.5328493566966605e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 24.195235282170824,
+            "avg_chordal_distance": 0.013459335639667143
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 0.0004701309836638432,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 24.194272218654728,
+            "avg_chordal_distance": 0.043363476259265406,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 3.721244741407196e-05,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 24.197008489712488,
+            "avg_chordal_distance": 0.012197075640211942,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 4.8396914942696795e-06,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 24.197238076270718,
+            "avg_chordal_distance": 0.004390595723440481,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 9.928915232079617e-07,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 24.197266245915596,
+            "avg_chordal_distance": 0.0019645377444254316,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 2.8999767600705513e-05,
+            "avg_feedback_bits": 130.00578543482558,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 130.00578543482558,
+            "avg_spectral_efficiency_bps_hz": 24.197269268716685,
+            "avg_chordal_distance": 0.010739760880647481,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.5065400272880498,
+            "entropy_bits_per_imag_symbol": 0.5091301714215251
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 7.374911702537041e-06,
+            "avg_feedback_bits": 393.2254807447213,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 393.2254807447213,
+            "avg_spectral_efficiency_bps_hz": 24.197271667741035,
+            "avg_chordal_distance": 0.0054029046625089176,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.5361794900767503,
+            "entropy_bits_per_imag_symbol": 1.535894578241385
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 2.1202485472618836e-06,
+            "avg_feedback_bits": 595.3552461393931,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 595.3552461393931,
+            "avg_spectral_efficiency_bps_hz": 24.19726802681748,
+            "avg_chordal_distance": 0.0028867562011377977,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.3253960256617425,
+            "entropy_bits_per_imag_symbol": 2.325816834802266
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 5.871033820414392e-07,
+            "avg_feedback_bits": 863.1027166652602,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 863.1027166652602,
+            "avg_spectral_efficiency_bps_hz": 24.197267334502325,
+            "avg_chordal_distance": 0.0014995671140410416,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.3721213667644885,
+            "entropy_bits_per_imag_symbol": 3.3708686071828575
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.00040634017108858426,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 24.193491635955443,
+          "avg_chordal_distance": 0.04027943448667359
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 0.0003072623414022032,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 24.19400155324287,
+          "avg_chordal_distance": 0.03501295453494408
+        },
+        "n_proposed_wins": 6
+      },
+      "30.0": {
+        "velocity_kmh": 30.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.37333934148835013,
+          "residual_scale": 0.007275840589241562,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.27887429671245934,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 23.265540918575528,
+            "avg_chordal_distance": 1.054971987285063
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.0628508822177844,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 24.1861020675294,
+            "avg_chordal_distance": 0.501074390876529
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.01328217001076674,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 24.19280367029455,
+            "avg_chordal_distance": 0.23037355083385364
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.0030973915671680652,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 24.194202215562147,
+            "avg_chordal_distance": 0.11124991638157436
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0007473746543876967,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 24.190086624639044,
+            "avg_chordal_distance": 0.05464651046647062
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 4.564582261445871e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 24.191863348683338,
+            "avg_chordal_distance": 0.01350534425672921
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 0.0023747142198675465,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 24.174755819219698,
+            "avg_chordal_distance": 0.09745790440736789,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 0.00018808890121397562,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 24.188618066554625,
+            "avg_chordal_distance": 0.02742368322134539,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 2.4430729248641408e-05,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 24.189773415549073,
+            "avg_chordal_distance": 0.009877873113322992,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 5.018152596366651e-06,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 24.189909680398866,
+            "avg_chordal_distance": 0.0044600935109446625,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 0.00014410874361494127,
+            "avg_feedback_bits": 133.24669660089378,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 133.24669660089378,
+            "avg_spectral_efficiency_bps_hz": 24.189932708300173,
+            "avg_chordal_distance": 0.023954645195439498,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.5177948981333788,
+            "entropy_bits_per_imag_symbol": 0.5231949190611039
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 3.7260816179895566e-05,
+            "avg_feedback_bits": 394.78703093025206,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 394.78703093025206,
+            "avg_spectral_efficiency_bps_hz": 24.189929756459236,
+            "avg_chordal_distance": 0.012167144571712987,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.541432615745208,
+            "entropy_bits_per_imag_symbol": 1.5428410633973861
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 1.0698077644385545e-05,
+            "avg_feedback_bits": 593.566775005387,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 593.566775005387,
+            "avg_spectral_efficiency_bps_hz": 24.189915835410936,
+            "avg_chordal_distance": 0.006520964674022734,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.318931916444966,
+            "entropy_bits_per_imag_symbol": 2.318308513284619
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 2.8830576046150466e-06,
+            "avg_feedback_bits": 857.6297002874691,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 857.6297002874691,
+            "avg_spectral_efficiency_bps_hz": 24.189915452803028,
+            "avg_chordal_distance": 0.0033784598718392287,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.3508712219548977,
+            "entropy_bits_per_imag_symbol": 3.3493608115409534
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.0009128551587393512,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 24.187495325089653,
+          "avg_chordal_distance": 0.06037046131631244
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 0.0009123180111425367,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 24.187499634874282,
+          "avg_chordal_distance": 0.06034000232490285
+        },
+        "n_proposed_wins": 6
+      }
+    },
+    {
+      "10.0": {
+        "velocity_kmh": 10.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.34789412059736835,
+          "residual_scale": 0.0006733389174889829,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.23224215206770077,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 19.879488002568845,
+            "avg_chordal_distance": 0.9627681927341017
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.05275320071420511,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 21.06392751921329,
+            "avg_chordal_distance": 0.45906816070225215
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.011568780507866552,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 21.159827366443665,
+            "avg_chordal_distance": 0.2149980578029448
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.002691221325960277,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 21.160176976193753,
+            "avg_chordal_distance": 0.10369943750218037
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0006504645058241381,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 21.159885599373098,
+            "avg_chordal_distance": 0.05098172168977597
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 3.971959545408534e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 21.159130696157526,
+            "avg_chordal_distance": 0.012598061568123146
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 2.1641827935186957e-05,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 21.175362789794615,
+            "avg_chordal_distance": 0.009219150398609549,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 2.6767139904270154e-06,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 21.175479465004102,
+            "avg_chordal_distance": 0.002755380275172663,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 1.2810507516467383e-06,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 21.175488727418006,
+            "avg_chordal_distance": 0.0011789150599549846,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 1.1028455763144845e-06,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 21.17548986212803,
+            "avg_chordal_distance": 0.0006632160144107197,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 2.4672610376534936e-06,
+            "avg_feedback_bits": 128.12083144135153,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 128.12083144135153,
+            "avg_spectral_efficiency_bps_hz": 21.175488914127364,
+            "avg_chordal_distance": 0.0022291979982765647,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.5019028914812467,
+            "entropy_bits_per_imag_symbol": 0.49904110415431224
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 1.2723352928029398e-06,
+            "avg_feedback_bits": 221.27150323851004,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 221.27150323851004,
+            "avg_spectral_efficiency_bps_hz": 21.175489189746976,
+            "avg_chordal_distance": 0.0015512008059853973,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.86505524212968,
+            "entropy_bits_per_imag_symbol": 0.8636283769211797
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 4.356310921234296e-07,
+            "avg_feedback_bits": 471.7268268370367,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 471.7268268370367,
+            "avg_spectral_efficiency_bps_hz": 21.175489002717605,
+            "avg_chordal_distance": 0.0009049843509566841,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.8406275080442247,
+            "entropy_bits_per_imag_symbol": 1.8447383266201243
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 1.1712562051827648e-07,
+            "avg_feedback_bits": 686.8963427461912,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 686.8963427461912,
+            "avg_spectral_efficiency_bps_hz": 21.175488895266923,
+            "avg_chordal_distance": 0.000521289773084695,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.683663310374694,
+            "entropy_bits_per_imag_symbol": 2.6827143673299245
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 5.645842873038474e-05,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 21.160147493399194,
+          "avg_chordal_distance": 0.014746684495958647
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 1.8991961962407014e-05,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 21.16032885914119,
+          "avg_chordal_distance": 0.008463542450631896
+        },
+        "n_proposed_wins": 6
+      },
+      "20.0": {
+        "velocity_kmh": 20.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.34789412059736835,
+          "residual_scale": 0.0026078904040425887,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.2318002390111978,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 19.839265340808716,
+            "avg_chordal_distance": 0.9620300570761294
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.05273111506237516,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 21.052738704974725,
+            "avg_chordal_distance": 0.45897456668707376
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.011523459385755245,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 21.13340427032518,
+            "avg_chordal_distance": 0.21457227099755435
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.0026868235458632162,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 21.138402156159632,
+            "avg_chordal_distance": 0.10360997382072676
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0006500596844448851,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 21.13780785624944,
+            "avg_chordal_distance": 0.050967066548322504
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 3.97003493721399e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 21.137877801170934,
+            "avg_chordal_distance": 0.012595478366864503
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 0.00031103767770994666,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 21.12829323264607,
+            "avg_chordal_distance": 0.03524975222286502,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 2.8427143550850623e-05,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 21.130033852837048,
+            "avg_chordal_distance": 0.010283443321349416,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 7.682424923976841e-06,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 21.130168648954065,
+            "avg_chordal_distance": 0.004245487192516678,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 5.026303220521439e-06,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 21.130186509001252,
+            "avg_chordal_distance": 0.002271465190828447,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 2.3989273226817924e-05,
+            "avg_feedback_bits": 152.16718590724457,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 152.16718590724457,
+            "avg_spectral_efficiency_bps_hz": 21.130178585356333,
+            "avg_chordal_distance": 0.00833644428059528,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.592812078351227,
+            "entropy_bits_per_imag_symbol": 0.5959940615491213
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 1.0799730711161142e-05,
+            "avg_feedback_bits": 324.3578890131678,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 324.3578890131678,
+            "avg_spectral_efficiency_bps_hz": 21.130180658133053,
+            "avg_chordal_distance": 0.005074568894874506,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.265672052448979,
+            "entropy_bits_per_imag_symbol": 1.2683739554663944
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 3.170046742686963e-06,
+            "avg_feedback_bits": 514.2299675226207,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 514.2299675226207,
+            "avg_spectral_efficiency_bps_hz": 21.130177990820613,
+            "avg_chordal_distance": 0.0031458223205713003,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.008021191434276,
+            "entropy_bits_per_imag_symbol": 2.0094004298361985
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 9.199824043518741e-07,
+            "avg_feedback_bits": 753.9294142413271,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 753.9294142413271,
+            "avg_spectral_efficiency_bps_hz": 21.130176727682283,
+            "avg_chordal_distance": 0.0016713027546775535,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.9464864243272286,
+            "entropy_bits_per_imag_symbol": 2.9435871244331397
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.00021027573848593424,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 21.136706636409354,
+          "avg_chordal_distance": 0.028590842386412928
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 0.00015558267702332613,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 21.13697268261286,
+          "avg_chordal_distance": 0.02453823124563403
+        },
+        "n_proposed_wins": 6
+      },
+      "30.0": {
+        "velocity_kmh": 30.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.3485218825454134,
+          "residual_scale": 0.005850919173100132,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.2324664459678528,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 19.83199263390493,
+            "avg_chordal_distance": 0.9633268433736198
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.053033873770978956,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 21.03935226558568,
+            "avg_chordal_distance": 0.46031634143410577
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.01160245878928604,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 21.128855993693396,
+            "avg_chordal_distance": 0.2153063261409117
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.002706092810481531,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 21.1355993958783,
+            "avg_chordal_distance": 0.10398245108692257
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0006521609998933463,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 21.132744105767852,
+            "avg_chordal_distance": 0.05104870329316435
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 3.992856828748469e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 21.133663707279965,
+            "avg_chordal_distance": 0.012630793991393113
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 0.0015471684063957975,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 21.114199562592727,
+            "avg_chordal_distance": 0.0786264824524731,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 0.00012998598313360705,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 21.122935155544912,
+            "avg_chordal_distance": 0.022530807883008267,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 2.6078794773870353e-05,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 21.123616152987807,
+            "avg_chordal_distance": 0.009011034524864325,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 1.2827147647423585e-05,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 21.123704152789276,
+            "avg_chordal_distance": 0.004641632471580604,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 0.00010159670337194713,
+            "avg_feedback_bits": 153.80598952191008,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 153.80598952191008,
+            "avg_spectral_efficiency_bps_hz": 21.123691584668023,
+            "avg_chordal_distance": 0.018364154176144093,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.6007843497858921,
+            "entropy_bits_per_imag_symbol": 0.6008249433540304
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 3.902428825691899e-05,
+            "avg_feedback_bits": 354.40509465343405,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 354.40509465343405,
+            "avg_spectral_efficiency_bps_hz": 21.1236859766331,
+            "avg_chordal_distance": 0.010645873435558745,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.3855551352391227,
+            "entropy_bits_per_imag_symbol": 1.3832346667408306
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 1.329951358716243e-05,
+            "avg_feedback_bits": 526.9108514692408,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 526.9108514692408,
+            "avg_spectral_efficiency_bps_hz": 21.12368430878744,
+            "avg_chordal_distance": 0.0068162275672489555,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.0581160978425697,
+            "entropy_bits_per_imag_symbol": 2.058374929260874
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 3.642489487482129e-06,
+            "avg_feedback_bits": 778.4530247745581,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 778.4530247745581,
+            "avg_spectral_efficiency_bps_hz": 21.12367518127347,
+            "avg_chordal_distance": 0.0034759966188797706,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.040297617924795,
+            "entropy_bits_per_imag_symbol": 3.04136663812644
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.0004738456788923442,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 21.13083212469961,
+          "avg_chordal_distance": 0.04280370183819791
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 0.0004569435865921341,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 21.130915140999413,
+          "avg_chordal_distance": 0.041897794413780304
+        },
+        "n_proposed_wins": 6
+      }
+    },
+    {
+      "10.0": {
+        "velocity_kmh": 10.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.4310319051487042,
+          "residual_scale": 0.0008537165356246309,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.4925671719452376,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 25.86110169555163,
+            "avg_chordal_distance": 1.4010909620968892
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.08390093440208568,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 25.77630065519955,
+            "avg_chordal_distance": 0.5789232759538365
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.017843470900426376,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 25.80494671536253,
+            "avg_chordal_distance": 0.26699322852845353
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.0041496136712321765,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 25.799088379868603,
+            "avg_chordal_distance": 0.12877196896070026
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0009980397715020563,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 25.798469591737092,
+            "avg_chordal_distance": 0.06315050001528766
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 6.093805202318452e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 25.797912657914093,
+            "avg_chordal_distance": 0.015604390501346585
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 3.0217306975881518e-05,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 25.809412527948442,
+            "avg_chordal_distance": 0.010771657480418285,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 4.069932391186553e-06,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 25.809593886001206,
+            "avg_chordal_distance": 0.0029951012949425864,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 2.4267899945760617e-06,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 25.80960583056647,
+            "avg_chordal_distance": 0.001315835551373915,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 2.198303509559694e-06,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 25.809607244036393,
+            "avg_chordal_distance": 0.0007570338848053037,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 4.7723996094126e-06,
+            "avg_feedback_bits": 253.65965863630475,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 253.65965863630475,
+            "avg_spectral_efficiency_bps_hz": 25.809606966606687,
+            "avg_chordal_distance": 0.003091193985454664,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.989009711962846,
+            "entropy_bits_per_imag_symbol": 0.9927063711332849
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 2.997764859759534e-06,
+            "avg_feedback_bits": 418.8676034005198,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 418.8676034005198,
+            "avg_spectral_efficiency_bps_hz": 25.809606130574306,
+            "avg_chordal_distance": 0.0018363100501696448,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.6366422581033362,
+            "entropy_bits_per_imag_symbol": 1.6357608934632244
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 7.195068897694736e-07,
+            "avg_feedback_bits": 573.5372297423813,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 573.5372297423813,
+            "avg_spectral_efficiency_bps_hz": 25.80960584932752,
+            "avg_chordal_distance": 0.0011918237159627657,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.239328211898714,
+            "entropy_bits_per_imag_symbol": 2.24143139546364
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 2.3317303012834272e-07,
+            "avg_feedback_bits": 802.2927389921663,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 802.2927389921663,
+            "avg_spectral_efficiency_bps_hz": 25.809605612023844,
+            "avg_chordal_distance": 0.0006448878238178115,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.1336914073897413,
+            "entropy_bits_per_imag_symbol": 3.1342206159865578
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.00021731126419817008,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 25.79721416779849,
+          "avg_chordal_distance": 0.02934943416909766
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 5.21471864230546e-05,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 25.798107598930912,
+          "avg_chordal_distance": 0.014090328234536946
+        },
+        "n_proposed_wins": 6
+      },
+      "20.0": {
+        "velocity_kmh": 20.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.4310319051487042,
+          "residual_scale": 0.003430863516311591,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.4942140760465053,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 25.888532280999737,
+            "avg_chordal_distance": 1.4035496686681581
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.08378643818653184,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 25.786392606945213,
+            "avg_chordal_distance": 0.5784913307748639
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.017797921643858912,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 25.806072861233034,
+            "avg_chordal_distance": 0.2666723555841388
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.004126254745201833,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 25.803814892408685,
+            "avg_chordal_distance": 0.1284047393739129
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0009994321412366335,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 25.80527625710562,
+            "avg_chordal_distance": 0.06319385806716417
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 6.1030853667455644e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 25.804764921938535,
+            "avg_chordal_distance": 0.01561683488341218
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 0.0004737159630262581,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 25.806087054168675,
+            "avg_chordal_distance": 0.04335118047280282,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 4.5083873729647974e-05,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 25.80904438283646,
+            "avg_chordal_distance": 0.01194646850068719,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 1.842875401390876e-05,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 25.809239903509933,
+            "avg_chordal_distance": 0.005216993955357348,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 1.4757073716260389e-05,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 25.809261408746778,
+            "avg_chordal_distance": 0.00298485622125255,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 5.415231744943372e-05,
+            "avg_feedback_bits": 253.17229180203515,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 253.17229180203515,
+            "avg_spectral_efficiency_bps_hz": 25.809266533184474,
+            "avg_chordal_distance": 0.012158890257070029,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.9885338814579692,
+            "entropy_bits_per_imag_symbol": 0.9893746482454304
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 2.7110835432581082e-05,
+            "avg_feedback_bits": 420.6145828816342,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 420.6145828816342,
+            "avg_spectral_efficiency_bps_hz": 25.809246564867635,
+            "avg_chordal_distance": 0.007252544852543042,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.6417754898343249,
+            "entropy_bits_per_imag_symbol": 1.6442759389284425
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 7.26357640490623e-06,
+            "avg_feedback_bits": 579.4484676680323,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 579.4484676680323,
+            "avg_spectral_efficiency_bps_hz": 25.80924447174686,
+            "avg_chordal_distance": 0.004636229357181947,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.2650672178621756,
+            "entropy_bits_per_imag_symbol": 2.261873935794327
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 2.1420442082514255e-06,
+            "avg_feedback_bits": 816.2097854125014,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 816.2097854125014,
+            "avg_spectral_efficiency_bps_hz": 25.80923878173711,
+            "avg_chordal_distance": 0.002465382309856111,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.187855464430106,
+            "entropy_bits_per_imag_symbol": 3.1887834841050617
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.0008686507653350268,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 25.8005694616132,
+          "avg_chordal_distance": 0.058656717352706264
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 0.0004980666374762044,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 25.802568159652104,
+          "avg_chordal_distance": 0.04407823539343638
+        },
+        "n_proposed_wins": 6
+      },
+      "30.0": {
+        "velocity_kmh": 30.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.4262552835283881,
+          "residual_scale": 0.007799328074525744,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.4786188797852295,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 25.800821876296006,
+            "avg_chordal_distance": 1.3809397454012677
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.08200274512431317,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 25.780953512406548,
+            "avg_chordal_distance": 0.5723051440965031
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.017399346871005136,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 25.79534093898623,
+            "avg_chordal_distance": 0.26365789823339936
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.004040665233436321,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 25.79711347417908,
+            "avg_chordal_distance": 0.12706850496003283
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.000975974433686641,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 25.79467046296804,
+            "avg_chordal_distance": 0.06244832066920344
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 5.968319787646059e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 25.795381117089956,
+            "avg_chordal_distance": 0.015443019637422605
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 0.0024369496609508014,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 25.76698174507022,
+            "avg_chordal_distance": 0.0986168905141375,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 0.00019640081112826238,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 25.782388587888256,
+            "avg_chordal_distance": 0.02675125285581705,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 5.733080489969426e-05,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 25.783406389457834,
+            "avg_chordal_distance": 0.011433633474834176,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 3.811198292410525e-05,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 25.783519022045688,
+            "avg_chordal_distance": 0.006328693741721442,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 0.00022829457506782916,
+            "avg_feedback_bits": 252.91790478995776,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 252.91790478995776,
+            "avg_spectral_efficiency_bps_hz": 25.783568650602767,
+            "avg_chordal_distance": 0.02672769774113366,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.9866392478034922,
+            "entropy_bits_per_imag_symbol": 0.9892818833680528
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 9.743570335996342e-05,
+            "avg_feedback_bits": 420.9924276371744,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 420.9924276371744,
+            "avg_spectral_efficiency_bps_hz": 25.783477001135804,
+            "avg_chordal_distance": 0.015788606815874857,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.6442267153768548,
+            "entropy_bits_per_imag_symbol": 1.64477662553857
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 3.0023496067951904e-05,
+            "avg_feedback_bits": 581.5277348957179,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 581.5277348957179,
+            "avg_spectral_efficiency_bps_hz": 25.783461796706973,
+            "avg_chordal_distance": 0.010159342317606615,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.271033971491476,
+            "entropy_bits_per_imag_symbol": 2.2721514573813204
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 8.392867772705585e-06,
+            "avg_feedback_bits": 819.4919434037856,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 819.4919434037856,
+            "avg_spectral_efficiency_bps_hz": 25.78343525180109,
+            "avg_chordal_distance": 0.005334808444627247,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.2010052981377846,
+            "entropy_bits_per_imag_symbol": 3.20127550970429
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.0019669515357110335,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 25.784262065665363,
+          "avg_chordal_distance": 0.08829497404570029
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 0.0015930116377819172,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 25.78627076858708,
+          "avg_chordal_distance": 0.07908592366350088
+        },
+        "n_proposed_wins": 6
+      }
+    },
+    {
+      "10.0": {
+        "velocity_kmh": 10.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.4282903660099658,
+          "residual_scale": 0.0013916887173053218,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.49369299123941435,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 26.572301473908077,
+            "avg_chordal_distance": 1.4041350799297507
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.08399339838848172,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 26.430455101736996,
+            "avg_chordal_distance": 0.5792526089474748
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.017566651458308356,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 26.369922009638927,
+            "avg_chordal_distance": 0.26492608402427026
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.0040737887375075395,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 26.372696942136848,
+            "avg_chordal_distance": 0.12758322272201547
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0009851429164291518,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 26.370523053247528,
+            "avg_chordal_distance": 0.06274274924543108
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 6.037315347412524e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 26.37088067030368,
+            "avg_chordal_distance": 0.015531053133950035
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 8.886401394458122e-05,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 26.369610376803,
+            "avg_chordal_distance": 0.018636645658915138,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 1.2581587652760341e-05,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 26.370125917276606,
+            "avg_chordal_distance": 0.005344790561367087,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 8.382889453531444e-06,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 26.370158250768775,
+            "avg_chordal_distance": 0.002708904573322075,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 7.800752836514221e-06,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 26.370161654554494,
+            "avg_chordal_distance": 0.0018152659160916831,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 1.4634735244137242e-05,
+            "avg_feedback_bits": 255.84031242414488,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 255.84031242414488,
+            "avg_spectral_efficiency_bps_hz": 26.370150223171468,
+            "avg_chordal_distance": 0.00421980871562838,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.9991425421719422,
+            "entropy_bits_per_imag_symbol": 0.9996098986416897
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 4.388642380560449e-06,
+            "avg_feedback_bits": 271.0353026440076,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 271.0353026440076,
+            "avg_spectral_efficiency_bps_hz": 26.37015143759938,
+            "avg_chordal_distance": 0.0034116690926307897,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.0586246005273983,
+            "entropy_bits_per_imag_symbol": 1.0588387013789116
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 1.5390093293169638e-06,
+            "avg_feedback_bits": 490.32907852262986,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 490.32907852262986,
+            "avg_spectral_efficiency_bps_hz": 26.370150129567126,
+            "avg_chordal_distance": 0.0019771612084641486,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.9164998151004604,
+            "entropy_bits_per_imag_symbol": 1.9141961108575853
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 4.803428711945821e-07,
+            "avg_feedback_bits": 751.4434409028876,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 751.4434409028876,
+            "avg_spectral_efficiency_bps_hz": 26.370149220594655,
+            "avg_chordal_distance": 0.001010384750251972,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.934815229089409,
+            "entropy_bits_per_imag_symbol": 2.9358366529644
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.00017957502837922485,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 26.369902982880514,
+          "avg_chordal_distance": 0.02667591364371542
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 7.07404581446453e-05,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 26.370519288969884,
+          "avg_chordal_distance": 0.016120296238842556
+        },
+        "n_proposed_wins": 6
+      },
+      "20.0": {
+        "velocity_kmh": 20.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.4376798633841693,
+          "residual_scale": 0.006671821282662918,
+          "resync_rate": 0.0
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.5234498789542337,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 26.68576726726986,
+            "avg_chordal_distance": 1.4458222457221928
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.08883182924714886,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 26.476904910749614,
+            "avg_chordal_distance": 0.5956318411651857
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.018312080131189627,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 26.38159859750208,
+            "avg_chordal_distance": 0.27048168770282316
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.004261460012978348,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 26.3830982514071,
+            "avg_chordal_distance": 0.13049230199508458
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.001028735499967753,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 26.38204036110784,
+            "avg_chordal_distance": 0.06411217499658543
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 6.304142057134131e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 26.382312413525064,
+            "avg_chordal_distance": 0.015871870970749585
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 0.0020188729210995106,
+            "avg_feedback_bits": 256.0,
+            "avg_spectral_efficiency_bps_hz": 26.36213979158832,
+            "avg_chordal_distance": 0.08983250580006971,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 0.00015239795750318305,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 26.374342235464052,
+            "avg_chordal_distance": 0.024172538621362642,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 3.911579542390218e-05,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 26.375232517881795,
+            "avg_chordal_distance": 0.010177940384529955,
+            "resync_rate": 0.0
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 2.5727855200408614e-05,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 26.37531328702572,
+            "avg_chordal_distance": 0.005988689757339517,
+            "resync_rate": 0.0
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 0.00011777754358568415,
+            "avg_feedback_bits": 255.99901659845375,
+            "avg_feedback_bits_fixed": 256.0,
+            "avg_feedback_bits_entropy": 255.99901659845375,
+            "avg_spectral_efficiency_bps_hz": 26.37524519831791,
+            "avg_chordal_distance": 0.01572314116259605,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 0.9999999639856745,
+            "entropy_bits_per_imag_symbol": 0.9999923531897454
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 4.901764983332527e-05,
+            "avg_feedback_bits": 280.2453576286987,
+            "avg_feedback_bits_fixed": 512.0,
+            "avg_feedback_bits_entropy": 280.2453576286987,
+            "avg_spectral_efficiency_bps_hz": 26.375252778051475,
+            "avg_chordal_distance": 0.012936501714217896,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 1.095257913051709,
+            "entropy_bits_per_imag_symbol": 1.0941589434224996
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 1.575840808402617e-05,
+            "avg_feedback_bits": 572.1726460876973,
+            "avg_feedback_bits_fixed": 768.0,
+            "avg_feedback_bits_entropy": 572.1726460876973,
+            "avg_spectral_efficiency_bps_hz": 26.375231462305493,
+            "avg_chordal_distance": 0.006437379033543192,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 2.2344388128372348,
+            "entropy_bits_per_imag_symbol": 2.2356599847229006
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 4.24774592804229e-06,
+            "avg_feedback_bits": 791.5306654643728,
+            "avg_feedback_bits_fixed": 1024.0,
+            "avg_feedback_bits_entropy": 791.5306654643728,
+            "avg_spectral_efficiency_bps_hz": 26.37522570801213,
+            "avg_chordal_distance": 0.003513128009990859,
+            "resync_rate": 0.0,
+            "entropy_bits_per_real_symbol": 3.0923395952491255,
+            "entropy_bits_per_imag_symbol": 3.0914937286912867
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.0007017150865421319,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 26.37834717670359,
+          "avg_chordal_distance": 0.052708232442138826
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 0.0005227641376299945,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 26.379361006947196,
+          "avg_chordal_distance": 0.04491464821277793
+        },
+        "n_proposed_wins": 6
+      },
+      "30.0": {
+        "velocity_kmh": 30.0,
+        "predictor": "persistence",
+        "scales": {
+          "v_scale": 0.42877502770601583,
+          "residual_scale": 0.011205095126411047,
+          "resync_rate": 0.007150153217568948
+        },
+        "full_feedback": [
+          {
+            "method": "Baseline: Full Subspace Feedback (2 bits/entry)",
+            "nmse": 0.4902339610952148,
+            "avg_feedback_bits": 512.0,
+            "avg_spectral_efficiency_bps_hz": 26.54444836808802,
+            "avg_chordal_distance": 1.39911010155209
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (3 bits/entry)",
+            "nmse": 0.08465170270348463,
+            "avg_feedback_bits": 768.0,
+            "avg_spectral_efficiency_bps_hz": 26.473243210110912,
+            "avg_chordal_distance": 0.5814682296603407
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (4 bits/entry)",
+            "nmse": 0.01756531408036681,
+            "avg_feedback_bits": 1024.0,
+            "avg_spectral_efficiency_bps_hz": 26.405582940127648,
+            "avg_chordal_distance": 0.26492991673055255
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (5 bits/entry)",
+            "nmse": 0.0040764495522040405,
+            "avg_feedback_bits": 1280.0,
+            "avg_spectral_efficiency_bps_hz": 26.404810426350654,
+            "avg_chordal_distance": 0.12762973031586708
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (6 bits/entry)",
+            "nmse": 0.0009860556087586058,
+            "avg_feedback_bits": 1536.0,
+            "avg_spectral_efficiency_bps_hz": 26.40485507708462,
+            "avg_chordal_distance": 0.06276966386346101
+          },
+          {
+            "method": "Baseline: Full Subspace Feedback (8 bits/entry)",
+            "nmse": 6.023407726948137e-05,
+            "avg_feedback_bits": 2048.0,
+            "avg_spectral_efficiency_bps_hz": 26.40657845120915,
+            "avg_chordal_distance": 0.015514223623388858
+          }
+        ],
+        "proposed_uniform": [
+          {
+            "method": "Proposed uniform (1 bits/entry)",
+            "nmse": 0.005127007440496152,
+            "avg_feedback_bits": 265.15219611848823,
+            "avg_spectral_efficiency_bps_hz": 26.364584175778305,
+            "avg_chordal_distance": 0.14296659971634343,
+            "resync_rate": 0.007150153217568948
+          },
+          {
+            "method": "Proposed uniform (2 bits/entry)",
+            "nmse": 0.0003550390378922284,
+            "avg_feedback_bits": 519.3217568947906,
+            "avg_spectral_efficiency_bps_hz": 26.397390629221395,
+            "avg_chordal_distance": 0.03719844772878284,
+            "resync_rate": 0.007150153217568948
+          },
+          {
+            "method": "Proposed uniform (3 bits/entry)",
+            "nmse": 9.284682899129157e-05,
+            "avg_feedback_bits": 773.4913176710929,
+            "avg_spectral_efficiency_bps_hz": 26.39936709177952,
+            "avg_chordal_distance": 0.016753766389228247,
+            "resync_rate": 0.007150153217568948
+          },
+          {
+            "method": "Proposed uniform (4 bits/entry)",
+            "nmse": 5.584596981890198e-05,
+            "avg_feedback_bits": 1027.6608784473954,
+            "avg_spectral_efficiency_bps_hz": 26.399594602592046,
+            "avg_chordal_distance": 0.009919316691202332,
+            "resync_rate": 0.007150153217568948
+          }
+        ],
+        "proposed_lloydmax": [
+          {
+            "method": "Proposed LM+entropy (1 bits/entry)",
+            "nmse": 0.0003485028084528021,
+            "avg_feedback_bits": 265.1416737411742,
+            "avg_feedback_bits_fixed": 265.15219611848823,
+            "avg_feedback_bits_entropy": 265.1416737411742,
+            "avg_spectral_efficiency_bps_hz": 26.399518077953623,
+            "avg_chordal_distance": 0.03179740994657709,
+            "resync_rate": 0.007150153217568948,
+            "entropy_bits_per_real_symbol": 0.999999883498345,
+            "entropy_bits_per_imag_symbol": 0.9999173184098462
+          },
+          {
+            "method": "Proposed LM+entropy (2 bits/entry)",
+            "nmse": 0.00017095509174812213,
+            "avg_feedback_bits": 413.9567890010494,
+            "avg_feedback_bits_fixed": 519.3217568947906,
+            "avg_feedback_bits_entropy": 413.9567890010494,
+            "avg_spectral_efficiency_bps_hz": 26.39948503764857,
+            "avg_chordal_distance": 0.021873207305542194,
+            "resync_rate": 0.007150153217568948,
+            "entropy_bits_per_real_symbol": 1.5869175583044828,
+            "entropy_bits_per_imag_symbol": 1.5839904955794823
+          },
+          {
+            "method": "Proposed LM+entropy (3 bits/entry)",
+            "nmse": 5.1659778712265787e-05,
+            "avg_feedback_bits": 611.3434565406346,
+            "avg_feedback_bits_fixed": 773.4913176710929,
+            "avg_feedback_bits_entropy": 611.3434565406346,
+            "avg_spectral_efficiency_bps_hz": 26.399443874978502,
+            "avg_chordal_distance": 0.01250619615240016,
+            "resync_rate": 0.007150153217568948,
+            "entropy_bits_per_real_symbol": 2.3639095964832113,
+            "entropy_bits_per_imag_symbol": 2.3601873360116548
+          },
+          {
+            "method": "Proposed LM+entropy (4 bits/entry)",
+            "nmse": 1.9736848240232207e-05,
+            "avg_feedback_bits": 845.5595495505756,
+            "avg_feedback_bits_fixed": 1027.6608784473954,
+            "avg_feedback_bits_entropy": 845.5595495505756,
+            "avg_spectral_efficiency_bps_hz": 26.39942070854698,
+            "avg_chordal_distance": 0.006904579759261358,
+            "resync_rate": 0.007150153217568948,
+            "entropy_bits_per_real_symbol": 3.2851303316484746,
+            "entropy_bits_per_imag_symbol": 3.281957494756599
+          }
+        ],
+        "hold": {
+          "method": "Baseline: No Extrapolation (Hold)",
+          "nmse": 0.0015625549730017793,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 26.397727622539477,
+          "avg_chordal_distance": 0.07866038889441826
+        },
+        "kalman": {
+          "method": "Baseline: Manifold Kalman Filter",
+          "nmse": 0.0014645147785006202,
+          "avg_feedback_bits": 0.0,
+          "avg_spectral_efficiency_bps_hz": 26.39828033576845,
+          "avg_chordal_distance": 0.07571103059360439
+        },
+        "n_proposed_wins": 6
+      }
+    }
+  ]
+}
